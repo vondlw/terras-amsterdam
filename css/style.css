@@ -59,3 +59,4 @@ a { color: #8c3a0a; }
 .bar.hatch { background: repeating-linear-gradient(45deg, #bbb 0 2px, #eee 2px 5px); }
 .bar-val { font-size: 12px; color: #333; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chart-note { font-size: 11px; color: #666; margin: 8px 0 0; }
+#chart-sd { margin-top: 2px; }

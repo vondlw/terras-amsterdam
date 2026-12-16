@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terras per inwoner – Amsterdam</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <aside id="panel">
@@ -30,7 +30,8 @@
     </section>
 
     <section id="chart-box">
-      <h2>Meeste en minste terras</h2>
+      <h2 id="chart-title">Meeste en minste terras</h2>
+      <select id="chart-sd" aria-label="Stadsdeel voor de grafiek"><option value="">Heel Amsterdam</option></select>
       <div class="seg" role="radiogroup" aria-label="Rangschik op">
         <button type="button" data-mode="inw" class="on" aria-pressed="true">m² per inwoner</button>
         <button type="button" data-mode="tot" aria-pressed="false">totaal m²</button>
@@ -61,6 +62,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

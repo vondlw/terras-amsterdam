@@ -74,7 +74,9 @@
     const naam = sd ? fs[0]?.properties.stadsdeelnaam : null;
     document.getElementById('stat-scope').textContent = sd ? `(stadsdeel ${naam})` : '(heel Amsterdam)';
 
+    // grafiek volgt het kaartfilter
     huidigSd = sd;
+    document.getElementById('chart-sd').value = sd;
     renderChart();
   }
 
@@ -110,6 +112,8 @@
   }
 
   function renderChart() {
+    const sdNaam = huidigSd ? buurten.features.find(f => f.properties.stadsdeelcode === huidigSd)?.properties.stadsdeelnaam : null;
+    document.getElementById('chart-title').textContent = 'Meeste en minste terras – ' + (sdNaam ? 'Stadsdeel ' + sdNaam : 'Heel Amsterdam');
     const fs = buurten.features.filter(f => (!huidigSd || f.properties.stadsdeelcode === huidigSd) && f.properties.aantal_terrassen > 0);
     const el = document.getElementById('chart'), note = document.getElementById('chart-note');
     el.innerHTML = '';
@@ -139,7 +143,7 @@
 
   // Data los van de kaart laden: zijpaneel en grafiek verschijnen ook als de achtergrondkaart traag is.
   let kaartKlaar = false;
-  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=3').then(r => r.json()).then(d => {
+  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=4').then(r => r.json()).then(d => {
     buurten = d;
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
     initPanel();
@@ -163,7 +167,12 @@
       map.fitBounds(mergeBBox(bs), { padding: 40 });
       updatePanel(sd);
     });
+    // eigen keuzelijst van de grafiek (standaard Zuid)
+    const csel = document.getElementById('chart-sd');
+    sds.forEach(([c, n]) => csel.add(new Option(n, c)));
+    csel.addEventListener('change', () => { huidigSd = csel.value; renderChart(); });
     updatePanel('');
+    huidigSd = 'K'; csel.value = 'K'; renderChart();
     map.fitBounds(mergeBBox(Object.values(bbox)), { padding: 20, duration: 0 });
   }
 
@@ -181,7 +190,7 @@
       paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
 
-    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=3' });
+    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=4' });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
       layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
