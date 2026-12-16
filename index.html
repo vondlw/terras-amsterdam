@@ -8,7 +8,7 @@
     // Versiecontrole: GitHub Pages laat browsers index.html tot 10 min bewaren.
     // Is er een nieuwere versie (version.json), laad dan de pagina opnieuw met ?v=<versie>.
     (function () {
-      var V = '5';
+      var V = '6';
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         if (d.v === V) return;
         var u = new URL(location.href);
@@ -19,7 +19,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <aside id="panel">
@@ -32,6 +32,13 @@
       <label for="stadsdeel">Stadsdeel</label>
       <select id="stadsdeel"><option value="">Heel Amsterdam</option></select>
     </section>
+
+    <details id="type-box">
+      <summary>Type vergunning <span id="type-count"></span></summary>
+      <p class="hint">Soort zaak volgens de exploitatievergunning. Vink een type uit om die terrassen niet mee te tellen: kaart, cijfers en grafiek worden dan opnieuw berekend.</p>
+      <div class="type-actions"><button type="button" id="type-all">alles aan</button><button type="button" id="type-none">alles uit</button></div>
+      <div id="type-list"></div>
+    </details>
 
     <section class="stats">
       <div class="big" id="stat-m2inw">–</div>
@@ -76,6 +83,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

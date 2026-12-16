@@ -62,7 +62,7 @@
       </table>${waarde ? '' : '<div class="loc" style="margin-top:6px">Minder dan 100 inwoners</div>'}</div>`;
   }
 
-  function updatePanel(sd) {
+  function updatePanel(sd, syncChart = true) {
     const fs = buurten.features.filter(f => !sd || f.properties.stadsdeelcode === sd);
     const m2 = fs.reduce((a, f) => a + (f.properties.terras_m2 || 0), 0);
     const n = fs.reduce((a, f) => a + (f.properties.aantal_terrassen || 0), 0);
@@ -75,8 +75,10 @@
     document.getElementById('stat-scope').textContent = sd ? `(stadsdeel ${naam})` : '(heel Amsterdam)';
 
     // grafiek volgt het kaartfilter
-    huidigSd = sd;
-    document.getElementById('chart-sd').value = sd;
+    if (syncChart) {
+      huidigSd = sd;
+      document.getElementById('chart-sd').value = sd;
+    }
     renderChart();
   }
 
@@ -143,12 +145,71 @@
 
   // Data los van de kaart laden: zijpaneel en grafiek verschijnen ook als de achtergrondkaart traag is.
   let kaartKlaar = false;
-  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=5').then(r => r.json()).then(d => {
-    buurten = d;
+  let terrassen = null;
+  const actief = new Set();          // aangevinkte vergunningtypes
+  const dataKlaar = Promise.all([
+    fetch('data/processed/buurten_terras_wgs84.geojson?v=6').then(r => r.json()),
+    fetch('data/processed/terrassen_wgs84.geojson?v=6').then(r => r.json()),
+  ]).then(([b, t]) => {
+    buurten = b; terrassen = t;
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
+    initTypes();
     initPanel();
-    return d;
   });
+
+  // ---------- filter op type vergunning: per buurt opnieuw berekenen
+  const typeVan = p => p.categorie || 'Onbekend';
+
+  function herbereken() {
+    const agg = {};
+    terrassen.features.forEach(f => {
+      const p = f.properties;
+      if (!p.buurtcode || !actief.has(typeVan(p))) return;
+      const a = agg[p.buurtcode] || (agg[p.buurtcode] = [0, 0]);
+      a[0] += p.area_m2; a[1] += 1;
+    });
+    buurten.features.forEach(f => {
+      const p = f.properties, [m2, n] = agg[p.buurtcode] || [0, 0];
+      p.terras_m2 = Math.round(m2 * 10) / 10;
+      p.aantal_terrassen = n;
+      p.m2_per_inwoner = p.status === 'waarde' ? p.terras_m2 / p.inwoners : null;
+      p.m2_per_1000_inwoners = p.m2_per_inwoner == null ? null : Math.round(p.m2_per_inwoner * 10000) / 10;
+    });
+    const alle = document.querySelectorAll('#type-list input').length;
+    document.getElementById('type-count').textContent = actief.size === alle ? `(alle ${alle})` : `(${actief.size} van ${alle})`;
+    if (kaartKlaar) {
+      map.getSource('buurten').setData(buurten);
+      const tf = ['in', ['get', 'categorie'], ['literal', [...actief]]];
+      map.setFilter('terrassen-fill', tf);
+      map.setFilter('terrassen-line', tf);
+    }
+    updatePanel(document.getElementById('stadsdeel').value, false);
+  }
+
+  function initTypes() {
+    const stats = {};
+    terrassen.features.forEach(f => {
+      const t = typeVan(f.properties), s = stats[t] || (stats[t] = { n: 0, m2: 0 });
+      s.n += 1; s.m2 += f.properties.area_m2;
+    });
+    const list = document.getElementById('type-list');
+    Object.entries(stats).sort((a, b) => b[1].m2 - a[1].m2).forEach(([t, s]) => {
+      actief.add(t);
+      const lab = document.createElement('label');
+      lab.className = 'check type-item';
+      lab.innerHTML = `<input type="checkbox" checked> <span>${t}</span> <small>${nf(s.n)} · ${nf(s.m2)} m²</small>`;
+      lab.querySelector('input').addEventListener('change', e => { e.target.checked ? actief.add(t) : actief.delete(t); herbereken(); });
+      list.appendChild(lab);
+    });
+    const zetAlles = aan => {
+      list.querySelectorAll('input').forEach(i => { i.checked = aan; });
+      Object.keys(stats).forEach(t => aan ? actief.add(t) : actief.delete(t));
+      herbereken();
+    };
+    document.getElementById('type-all').onclick = () => zetAlles(true);
+    document.getElementById('type-none').onclick = () => zetAlles(false);
+    document.getElementById('type-count').textContent = `(alle ${Object.keys(stats).length})`;
+  }
 
   function initPanel() {
     const sel = document.getElementById('stadsdeel');
@@ -190,7 +251,7 @@
       paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
 
-    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=5' });
+    map.addSource('terrassen', { type: 'geojson', data: terrassen });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
       layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
@@ -236,6 +297,7 @@
     });
 
     kaartKlaar = true;
+    if (actief.size < document.querySelectorAll("#type-list input").length) herbereken();
     const sd = document.getElementById('stadsdeel').value;
     if (sd) document.getElementById('stadsdeel').dispatchEvent(new Event('change'));
   });

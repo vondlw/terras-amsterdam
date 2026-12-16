@@ -60,3 +60,12 @@ a { color: #8c3a0a; }
 .bar-val { font-size: 12px; color: #333; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chart-note { font-size: 11px; color: #666; margin: 8px 0 0; }
 #chart-sd { margin-top: 2px; }
+/* filter type vergunning */
+#type-box { margin-top: 14px; font-size: 13px; }
+#type-box summary { cursor: pointer; font-weight: 600; }
+#type-box summary span { font-weight: 400; color: #777; }
+#type-box .hint { font-size: 11px; color: #666; margin: 6px 0; }
+.type-actions { display: flex; gap: 6px; margin-bottom: 4px; }
+.type-actions button { font-size: 11px; padding: 2px 8px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
+.type-item { display: flex; align-items: baseline; gap: 5px; margin: 2px 0; font-weight: 400; }
+.type-item small { margin-left: auto; color: #888; font-size: 11px; white-space: nowrap; }

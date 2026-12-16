@@ -20,6 +20,7 @@ scripts/bereken_buurten.py       berekening raw -> processed
 - Elk terras hoort bij de buurt waarin het terrasvlak (representatief punt) ligt.
 - Inwoners: BBGA `BEVTOTAAL` (1 januari 2026).
 - Buurten met minder dan 100 inwoners: m² per inwoner = n.v.t. (terras-m² blijft zichtbaar).
+- In de viewer kun je per type vergunning (zaakCategorie, bv. Restaurant, Café, Alcoholvrij) terrassen uitvinken; de cijfers per buurt worden dan in de browser opnieuw berekend.
 
 ## Data verversen
 
