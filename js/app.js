@@ -137,10 +137,39 @@
     renderChart();
   }));
 
+  // Data los van de kaart laden: zijpaneel en grafiek verschijnen ook als de achtergrondkaart traag is.
+  let kaartKlaar = false;
+  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=3').then(r => r.json()).then(d => {
+    buurten = d;
+    buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
+    initPanel();
+    return d;
+  });
+
+  function initPanel() {
+    const sel = document.getElementById('stadsdeel');
+    const sds = [...new Map(buurten.features.map(f => [f.properties.stadsdeelcode, f.properties.stadsdeelnaam])).entries()]
+      .filter(([c]) => c).sort((a, b) => a[1].localeCompare(b[1], 'nl'));
+    sds.forEach(([c, n]) => sel.add(new Option(n, c)));
+    sel.addEventListener('change', () => {
+      const sd = sel.value;
+      if (kaartKlaar) {
+        const f = sd ? ['==', ['get', 'stadsdeelcode'], sd] : null;
+        map.setFilter('buurten-fill', f);
+        map.setFilter('buurten-line', f);
+        map.setFilter('buurten-nvt', f ? ['all', ['!=', ['get', 'status'], 'waarde'], f] : ['!=', ['get', 'status'], 'waarde']);
+      }
+      const bs = buurten.features.filter(x => !sd || x.properties.stadsdeelcode === sd).map(x => bbox[x.properties.buurtcode]);
+      map.fitBounds(mergeBBox(bs), { padding: 40 });
+      updatePanel(sd);
+    });
+    updatePanel('');
+    map.fitBounds(mergeBBox(Object.values(bbox)), { padding: 20, duration: 0 });
+  }
+
   map.on('load', async () => {
     map.addImage('hatch', hatchImage());
-    buurten = await fetch('data/processed/buurten_terras_wgs84.geojson?v=2').then(r => r.json());
-    buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
+    await dataKlaar;
 
     const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
     map.addSource('buurten', { type: 'geojson', data: buurten });
@@ -152,7 +181,7 @@
       paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
 
-    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=2' });
+    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=3' });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
       layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
@@ -197,23 +226,8 @@
       if (e.target.checked && map.getZoom() < 15) map.easeTo({ zoom: 15 });
     });
 
-    // Stadsdeelfilter
-    const sel = document.getElementById('stadsdeel');
-    const sds = [...new Map(buurten.features.map(f => [f.properties.stadsdeelcode, f.properties.stadsdeelnaam])).entries()]
-      .filter(([c]) => c).sort((a, b) => a[1].localeCompare(b[1], 'nl'));
-    sds.forEach(([c, n]) => sel.add(new Option(n, c)));
-    sel.addEventListener('change', () => {
-      const sd = sel.value;
-      const f = sd ? ['==', ['get', 'stadsdeelcode'], sd] : null;
-      map.setFilter('buurten-fill', f);
-      map.setFilter('buurten-line', f);
-      map.setFilter('buurten-nvt', f ? ['all', ['!=', ['get', 'status'], 'waarde'], f] : ['!=', ['get', 'status'], 'waarde']);
-      const bs = buurten.features.filter(x => !sd || x.properties.stadsdeelcode === sd).map(x => bbox[x.properties.buurtcode]);
-      map.fitBounds(mergeBBox(bs), { padding: 40 });
-      updatePanel(sd);
-    });
-
-    updatePanel('');
-    map.fitBounds(mergeBBox(Object.values(bbox)), { padding: 20, duration: 0 });
+    kaartKlaar = true;
+    const sd = document.getElementById('stadsdeel').value;
+    if (sd) document.getElementById('stadsdeel').dispatchEvent(new Event('change'));
   });
 })();

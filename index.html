@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terras per inwoner – Amsterdam</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <aside id="panel">
@@ -13,6 +13,11 @@
       <h1>Terras per inwoner</h1>
       <p class="sub">m² vergund terras per inwoner, per buurt in Amsterdam</p>
     </header>
+
+    <section>
+      <label for="stadsdeel">Stadsdeel</label>
+      <select id="stadsdeel"><option value="">Heel Amsterdam</option></select>
+    </section>
 
     <section class="stats">
       <div class="big" id="stat-m2inw">–</div>
@@ -24,24 +29,19 @@
       </div>
     </section>
 
-    <section>
-      <label for="stadsdeel">Stadsdeel</label>
-      <select id="stadsdeel"><option value="">Heel Amsterdam</option></select>
-    </section>
-
-    <section>
-      <label class="check"><input type="checkbox" id="toggle-terras"> Toon afzonderlijke terrassen <small>(vanaf inzoomniveau 15)</small></label>
-    </section>
-
-    <details id="chart-box" open>
-      <summary><h2>Meeste en minste terras</h2></summary>
+    <section id="chart-box">
+      <h2>Meeste en minste terras</h2>
       <div class="seg" role="radiogroup" aria-label="Rangschik op">
         <button type="button" data-mode="inw" class="on" aria-pressed="true">m² per inwoner</button>
         <button type="button" data-mode="tot" aria-pressed="false">totaal m²</button>
       </div>
       <div id="chart"></div>
       <p class="chart-note" id="chart-note"></p>
-    </details>
+    </section>
+
+    <section>
+      <label class="check"><input type="checkbox" id="toggle-terras"> Toon afzonderlijke terrassen <small>(vanaf inzoomniveau 15)</small></label>
+    </section>
 
     <footer>
       <p>Bron: <a href="https://api.data.amsterdam.nl/v1/" target="_blank" rel="noopener">api.data.amsterdam.nl</a>
@@ -61,6 +61,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

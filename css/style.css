@@ -42,8 +42,7 @@ a { color: #8c3a0a; }
 }
 /* grafiek meeste/minste terras */
 #chart-box { margin-top: 18px; }
-#chart-box summary { cursor: pointer; list-style: revert; }
-#chart-box summary h2 { display: inline; }
+#chart-box h2 { font-size: 16px; }
 .seg { display: flex; margin: 8px 0 4px; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
 .seg button { flex: 1; border: 0; background: #fff; padding: 5px 4px; font-size: 12px; cursor: pointer; color: #444; }
 .seg button + button { border-left: 1px solid #ccc; }
