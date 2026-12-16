@@ -21,6 +21,7 @@ scripts/bereken_buurten.py       berekening raw -> processed
 - Inwoners: BBGA `BEVTOTAAL` (1 januari 2026).
 - Buurten met minder dan 100 inwoners: m² per inwoner = n.v.t. (terras-m² blijft zichtbaar).
 - Biertje: per terras een vlag `biertje` (alcohol toegestaan). Horeca 1 (alcoholvrij/fastservice) telt niet; afgeleid uit zaakCategorie (Alcoholvrij, Fastfood, Coffeeshop) en bij Onbekend uit zaakSpecificatie, zie `alcohol_toegestaan()` in het script. De viewer toont standaard alleen biertjesterrassen.
+- Publiek: per terras een vlag `publiek`. Niet publiek = Sociëteit, en Additionele horeca met specificatie Kantine/Clubgebouw of een vereniging/club in de naam; zie `publiek_toegankelijk()`. De viewer toont standaard alleen publieke terrassen.
 - In de viewer kun je per type vergunning (zaakCategorie, bv. Restaurant, Café, Alcoholvrij) terrassen uitvinken; de cijfers per buurt worden dan in de browser opnieuw berekend.
 
 ## Data verversen

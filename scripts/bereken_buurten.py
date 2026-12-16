@@ -19,6 +19,7 @@ Keuzes:
   filtert daarop (standaard aan). De buurtbestanden bevatten ALLE terrassen.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -53,6 +54,25 @@ def alcohol_toegestaan(categorie, specificatie):
     return True
 
 
+# Publiek toegankelijk? Niet-publiek = terras van een vereniging/club of besloten sociëteit:
+# - categorie Sociëteit
+# - Additionele horeca met specificatie Kantine of Clubgebouw (sportkantines, clubhuizen)
+# - Additionele horeca waarvan de naam op een vereniging/club wijst
+# Twijfelgevallen (buurthuizen, theater-/museumfoyers, zalenverhuur) tellen als publiek.
+# Handmatige uitzonderingen: data/uitsluitingen.csv.
+NIET_PUBLIEK_SPECIFICATIE = {"Kantine", "Clubgebouw"}
+NIET_PUBLIEK_NAAM = re.compile(r"vereniging|verening|\bclub\b|clubhuis|\bf\.?c\.?\b|\ba\.?f\.?c\.?\b|\bv\.?v\.?\b", re.I)
+
+
+def publiek_toegankelijk(categorie, specificatie, naam):
+    if categorie == "Sociëteit":
+        return False
+    if categorie == "Additionele horeca":
+        if specificatie in NIET_PUBLIEK_SPECIFICATIE or NIET_PUBLIEK_NAAM.search(naam or ""):
+            return False
+    return True
+
+
 def load(name):
     return json.loads((RAW / name).read_text(encoding="utf-8"))
 
@@ -68,6 +88,7 @@ for f in load("horeca_exploitatievergunning_rd.geojson")["features"]:
         "id": p["id"], "zaaknummer": p["zaaknummer"], "naam": p["zaaknaam"], "adres": p["adres"],
         "categorie": p["zaakCategorie"], "specificatie": p["zaakSpecificatie"],
         "biertje": alcohol_toegestaan(p["zaakCategorie"], p["zaakSpecificatie"]),
+        "publiek": publiek_toegankelijk(p["zaakCategorie"], p["zaakSpecificatie"], p["zaakNaam"] if "zaakNaam" in p else p["zaaknaam"]),
         "status": p["statusVergunning"],
         "begindatum": p["begindatum"], "einddatum": p["einddatum"],
         "geometry": make_valid(shape(tg)),
@@ -163,6 +184,8 @@ sam = {
     "nul_oppervlak_uitgesloten": n_nul,
     "handmatig_uitgesloten": n_uitgesloten, "terrassen_gebruikt": len(t),
     "terrassen_zonder_alcohol": int((~t["biertje"]).sum()),
+    "terrassen_niet_publiek": int((~t["publiek"]).sum()),
+    "m2_niet_publiek": round(float(t.loc[~t["publiek"], "area_m2"].sum()), 1),
     "m2_zonder_alcohol": round(float(t.loc[~t["biertje"], "area_m2"].sum()), 1),
     "via_locatie_gekoppeld": n_fallback, "niet_gekoppeld": n_unmatched,
     "totaal_m2": round(float(t["area_m2"].sum()), 1),

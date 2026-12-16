@@ -7,6 +7,8 @@
  "handmatig_uitgesloten": 1,
  "terrassen_gebruikt": 2362,
  "terrassen_zonder_alcohol": 432,
+ "terrassen_niet_publiek": 34,
+ "m2_niet_publiek": 4283.3,
  "m2_zonder_alcohol": 10917.4,
  "via_locatie_gekoppeld": 1,
  "niet_gekoppeld": 0,
@@ -160,6 +162,6 @@
  "bestanden_bytes": {
   "buurten_terras_wgs84.geojson": 822940,
   "buurten_terras.csv": 45759,
-  "terrassen_wgs84.geojson": 1916030
+  "terrassen_wgs84.geojson": 1956218
  }
 }

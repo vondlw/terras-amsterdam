@@ -29,6 +29,7 @@
     center: [4.9, 52.36], zoom: 11, maxZoom: 19,
   });
   map.addControl(new maplibregl.NavigationControl(), 'top-left');
+  window.terrasKaart = map; // handig voor debuggen in de console
 
   // Arceerpatroon voor n.v.t.
   function hatchImage() {
@@ -148,9 +149,19 @@
   let terrassen = null;
   const actief = new Set();          // aangevinkte vergunningtypes
   let alleenBier = true;             // alleen terrassen waar alcohol geschonken mag worden
+  let alleenPubliek = true;          // alleen publiek toegankelijke terrassen (geen clubkantines e.d.)
+
+  // Losse terrassen aan/uit. De listener staat buiten map.on('load'), zodat een klik
+  // vóór het laden van de kaart niet verloren gaat; bij het laden wordt de stand overgenomen.
+  const terrasZichtbaar = () => document.getElementById('toggle-terras').checked ? 'visible' : 'none';
+  document.getElementById('toggle-terras').addEventListener('change', e => {
+    if (!kaartKlaar) return;
+    ['terrassen-fill', 'terrassen-line'].forEach(l => map.setLayoutProperty(l, 'visibility', terrasZichtbaar()));
+    if (e.target.checked && map.getZoom() < 15) map.easeTo({ zoom: 15 });
+  });
   const dataKlaar = Promise.all([
-    fetch('data/processed/buurten_terras_wgs84.geojson?v=7').then(r => r.json()),
-    fetch('data/processed/terrassen_wgs84.geojson?v=7').then(r => r.json()),
+    fetch('data/processed/buurten_terras_wgs84.geojson?v=8').then(r => r.json()),
+    fetch('data/processed/terrassen_wgs84.geojson?v=8').then(r => r.json()),
   ]).then(([b, t]) => {
     buurten = b; terrassen = t;
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
@@ -167,7 +178,7 @@
     const agg = {};
     terrassen.features.forEach(f => {
       const p = f.properties;
-      if (!p.buurtcode || !actief.has(typeVan(p)) || (alleenBier && !p.biertje)) return;
+      if (!p.buurtcode || !actief.has(typeVan(p)) || (alleenBier && !p.biertje) || (alleenPubliek && !p.publiek)) return;
       const a = agg[p.buurtcode] || (agg[p.buurtcode] = [0, 0]);
       a[0] += p.area_m2; a[1] += 1;
     });
@@ -183,7 +194,8 @@
     if (kaartKlaar) {
       map.getSource('buurten').setData(buurten);
       const tf = ['all', ['in', ['get', 'categorie'], ['literal', [...actief]]]]
-        .concat(alleenBier ? [['==', ['get', 'biertje'], true]] : []);
+        .concat(alleenBier ? [['==', ['get', 'biertje'], true]] : [])
+        .concat(alleenPubliek ? [['==', ['get', 'publiek'], true]] : []);
       map.setFilter('terrassen-fill', tf);
       map.setFilter('terrassen-line', tf);
     }
@@ -202,6 +214,9 @@
     };
     cb.addEventListener('change', () => { zet(); herbereken(); });
     zet();
+    const pb = document.getElementById('toggle-publiek');
+    alleenPubliek = pb.checked;
+    pb.addEventListener('change', () => { alleenPubliek = pb.checked; herbereken(); });
   }
 
   function initTypes() {
@@ -271,9 +286,9 @@
 
     map.addSource('terrassen', { type: 'geojson', data: terrassen });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
-      layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
+      layout: { visibility: terrasZichtbaar() }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
-      layout: { visibility: 'none' }, paint: { 'line-color': '#08306b', 'line-width': 0.8 } });
+      layout: { visibility: terrasZichtbaar() }, paint: { 'line-color': '#08306b', 'line-width': 0.8 } });
 
     // Hover + popup
     let hoverId = null;
@@ -299,6 +314,7 @@
           `<div class="popup"><h4>${p.naam}</h4><div class="loc">${p.adres}</div><table>
            <tr><td>Categorie</td><td>${p.categorie ?? '–'}${p.specificatie && p.specificatie !== p.categorie ? ' / ' + p.specificatie : ''}</td></tr>
            <tr><td>Biertje</td><td>${p.biertje ? 'ja' : 'nee (alcoholvrij)'}</td></tr>
+           <tr><td>Publiek</td><td>${p.publiek ? 'ja' : 'nee (club/vereniging)'}</td></tr>
            <tr class="hl"><td>Terras</td><td>${nf(p.area_m2, 1)} m²</td></tr>
            <tr><td>Buurt</td><td>${p.buurtnaam ?? '–'}</td></tr>
            <tr><td>Vergunning tot</td><td>${p.einddatum ?? '–'}</td></tr></table></div>`).addTo(map);
@@ -309,11 +325,6 @@
     });
 
     // Terrassen aan/uit
-    document.getElementById('toggle-terras').addEventListener('change', e => {
-      const v = e.target.checked ? 'visible' : 'none';
-      ['terrassen-fill', 'terrassen-line'].forEach(l => map.setLayoutProperty(l, 'visibility', v));
-      if (e.target.checked && map.getZoom() < 15) map.easeTo({ zoom: 15 });
-    });
 
     kaartKlaar = true;
     herbereken();

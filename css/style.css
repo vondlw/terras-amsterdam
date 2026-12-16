@@ -71,5 +71,5 @@ a { color: #8c3a0a; }
 .type-item small { margin-left: auto; color: #888; font-size: 11px; white-space: nowrap; }
 /* biertje-schakelaar */
 .bier { margin-top: 12px; background: #fff7e0; border: 1px solid #f0d98a; border-radius: 8px; padding: 8px 10px; }
-.bier label { margin: 0; font-size: 13px; }
+.bier label { margin: 6px 0 0; font-size: 13px; }
 .bier .hint { font-size: 11px; color: #666; margin: 4px 0 0 22px; }
