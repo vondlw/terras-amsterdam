@@ -46,3 +46,9 @@ Open daarna <http://localhost:8000>. Direct dubbelklikken op `index.html` werkt 
 
 - Horeca exploitatievergunningen, Gebieden en BBGA: <https://api.data.amsterdam.nl/v1/> (gemeente Amsterdam)
 - Achtergrondkaart: OpenFreeMap, © OpenStreetMap-bijdragers
+
+## Nieuwe versie publiceren
+
+GitHub Pages laat browsers bestanden tot 10 minuten bewaren. Verhoog bij elke update het versienummer op alle plekken tegelijk:
+`version.json`, `var V` en de `?v=` achter css/js in `index.html`, en de `?v=` achter de databestanden in `js/app.js`.
+Bezoekers met een oude pagina in hun cache worden dan automatisch naar de nieuwe versie doorgestuurd.

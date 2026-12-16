@@ -143,7 +143,7 @@
 
   // Data los van de kaart laden: zijpaneel en grafiek verschijnen ook als de achtergrondkaart traag is.
   let kaartKlaar = false;
-  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=4').then(r => r.json()).then(d => {
+  const dataKlaar = fetch('data/processed/buurten_terras_wgs84.geojson?v=5').then(r => r.json()).then(d => {
     buurten = d;
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
     initPanel();
@@ -190,7 +190,7 @@
       paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
 
-    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=4' });
+    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=5' });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
       layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,

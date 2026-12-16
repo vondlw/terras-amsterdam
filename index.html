@@ -4,8 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terras per inwoner – Amsterdam</title>
+  <script>
+    // Versiecontrole: GitHub Pages laat browsers index.html tot 10 min bewaren.
+    // Is er een nieuwere versie (version.json), laad dan de pagina opnieuw met ?v=<versie>.
+    (function () {
+      var V = '5';
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.v === V) return;
+        var u = new URL(location.href);
+        if (u.searchParams.get('v') === d.v) return;
+        u.searchParams.set('v', d.v);
+        location.replace(u.toString());
+      }).catch(function () {});
+    })();
+  </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <aside id="panel">
@@ -62,6 +76,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
