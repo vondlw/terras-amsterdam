@@ -4,13 +4,14 @@
  "terrassen_met_geometrie": 2407,
  "verlopen_uitgesloten": 44,
  "nul_oppervlak_uitgesloten": 0,
- "terrassen_gebruikt": 2363,
+ "handmatig_uitgesloten": 1,
+ "terrassen_gebruikt": 2362,
  "via_locatie_gekoppeld": 1,
  "niet_gekoppeld": 0,
- "totaal_m2": 138591.0,
- "totaal_m2_gekoppeld": 138591.3,
+ "totaal_m2": 138434.4,
+ "totaal_m2_gekoppeld": 138434.7,
  "inwoners_totaal": 941873,
- "stad_m2_per_inwoner": 0.1471,
+ "stad_m2_per_inwoner": 0.147,
  "buurten": 518,
  "buurten_met_waarde": 442,
  "buurten_nvt": 76,
@@ -20,8 +21,8 @@
   "0.1": 0.0,
   "0.2": 0.0,
   "0.25": 0.0,
-  "0.4": 0.0259,
-  "0.5": 0.0492,
+  "0.4": 0.025,
+  "0.5": 0.0482,
   "0.6": 0.0835,
   "0.75": 0.1736,
   "0.8": 0.2314,
@@ -155,8 +156,8 @@
  ],
  "geometrie_vereenvoudigd": false,
  "bestanden_bytes": {
-  "buurten_terras_wgs84.geojson": 822941,
-  "buurten_terras.csv": 45760,
-  "terrassen_wgs84.geojson": 1809198
+  "buurten_terras_wgs84.geojson": 822940,
+  "buurten_terras.csv": 45759,
+  "terrassen_wgs84.geojson": 1806923
  }
 }

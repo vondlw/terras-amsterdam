@@ -15,12 +15,12 @@
     </header>
 
     <section class="stats">
-      <div class="big" id="stat-m2inw">0,147</div>
+      <div class="big" id="stat-m2inw">–</div>
       <div class="big-label">m² terras per inwoner <span id="stat-scope">(heel Amsterdam)</span></div>
       <div class="row">
-        <div><strong id="stat-m2">138.591</strong><span>m² terras</span></div>
-        <div><strong id="stat-n">2.363</strong><span>terrassen</span></div>
-        <div><strong id="stat-inw">941.873</strong><span>inwoners</span></div>
+        <div><strong id="stat-m2">–</strong><span>m² terras</span></div>
+        <div><strong id="stat-n">–</strong><span>terrassen</span></div>
+        <div><strong id="stat-inw">–</strong><span>inwoners</span></div>
       </div>
     </section>
 
@@ -33,15 +33,20 @@
       <label class="check"><input type="checkbox" id="toggle-terras"> Toon afzonderlijke terrassen <small>(vanaf inzoomniveau 15)</small></label>
     </section>
 
-    <section>
-      <h2>Top 10 buurten</h2>
-      <ol id="top10"></ol>
-    </section>
+    <details id="chart-box" open>
+      <summary><h2>Meeste en minste terras</h2></summary>
+      <div class="seg" role="radiogroup" aria-label="Rangschik op">
+        <button type="button" data-mode="inw" class="on" aria-pressed="true">m² per inwoner</button>
+        <button type="button" data-mode="tot" aria-pressed="false">totaal m²</button>
+      </div>
+      <div id="chart"></div>
+      <p class="chart-note" id="chart-note"></p>
+    </details>
 
     <footer>
       <p>Bron: <a href="https://api.data.amsterdam.nl/v1/" target="_blank" rel="noopener">api.data.amsterdam.nl</a>
         – horeca exploitatievergunningen (terrasgeometrie), gebieden (buurten, wijken, stadsdelen) en BBGA inwoners 1-1-2026.</p>
-      <p>Peildatum vergunningen: 16-12-2026. Verlopen vergunningen tellen niet mee. Oppervlakte berekend uit de vergunde terrasvlakken.</p>
+      <p>Peildatum vergunningen: 16-12-2026. Verlopen vergunningen en niet-publieke terrassen (<a href="https://github.com/vondlw/terras-amsterdam/blob/main/data/uitsluitingen.csv" target="_blank" rel="noopener">uitsluitingen</a>) tellen niet mee. Oppervlakte berekend uit de vergunde terrasvlakken.</p>
       <p>Geïnspireerd door <a href="https://nicovangog.github.io/terrasenm2adam/" target="_blank" rel="noopener">Terrassen en m² in Amsterdam</a>.</p>
       <p>Kaart: © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers.</p>
     </footer>

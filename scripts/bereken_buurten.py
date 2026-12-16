@@ -8,6 +8,8 @@ Uitvoer:  data/processed/buurten_terras_wgs84.geojson, buurten_terras.csv,
 Keuzes:
 - Terrassen: vergunningen met terrasgeometrie; einddatum < PEILDATUM eruit;
   lege statusVergunning blijft erin (alle overige statussen ook).
+- Vergunningen in data/uitsluitingen.csv (kolom id) tellen niet mee
+  (bv. geen publiek terras).
 - Oppervlakte: make_valid(terrasgeometrie), area in RD New (EPSG:28992).
 - Buurt: representative_point van het terras binnen buurtpolygoon;
   zo niet gevonden, dan het locatie-punt.
@@ -52,6 +54,13 @@ for f in load("horeca_exploitatievergunning_rd.geojson")["features"]:
     })
 t = gpd.GeoDataFrame(rows, geometry="geometry", crs=RD)
 n_met_geom = len(t)
+
+# handmatige uitsluitingen (bv. geen publiek terras): data/uitsluitingen.csv, kolom 'id'
+uitsl_file = ROOT / "data" / "uitsluitingen.csv"
+uitsl = pd.read_csv(uitsl_file, sep=";", dtype={"id": "int64"}) if uitsl_file.exists() else pd.DataFrame(columns=["id"])
+is_uitgesloten = t["id"].isin(uitsl["id"])
+n_uitgesloten = int(is_uitgesloten.sum())
+t = t[~is_uitgesloten].copy()
 verlopen = t["einddatum"].notna() & (t["einddatum"] < PEILDATUM)
 t = t[~verlopen].copy()
 t["area_m2"] = t.geometry.area
@@ -130,7 +139,8 @@ q = v["m2_per_inwoner"].quantile([0, .1, .2, .25, .4, .5, .6, .75, .8, .9, .95, 
 sam = {
     "peildatum": PEILDATUM, "bbga_jaar": JAAR,
     "terrassen_met_geometrie": n_met_geom, "verlopen_uitgesloten": int(verlopen.sum()),
-    "nul_oppervlak_uitgesloten": n_nul, "terrassen_gebruikt": len(t),
+    "nul_oppervlak_uitgesloten": n_nul,
+    "handmatig_uitgesloten": n_uitgesloten, "terrassen_gebruikt": len(t),
     "via_locatie_gekoppeld": n_fallback, "niet_gekoppeld": n_unmatched,
     "totaal_m2": round(float(t["area_m2"].sum()), 1),
     "totaal_m2_gekoppeld": round(float(b["terras_m2"].sum()), 1),

@@ -19,7 +19,7 @@
   const fillColor = ['case',
     ['!=', ['get', 'status'], 'waarde'], '#d9d9d9',
     ['<=', ['get', 'terras_m2'], 0], NUL_KLEUR,
-    ['step', ['get', 'm2_per_inwoner'],
+    ['step', ['coalesce', ['get', 'm2_per_inwoner'], 0],
       KLASSEN[0].kleur, 0.03, KLASSEN[1].kleur, 0.07, KLASSEN[2].kleur, 0.14, KLASSEN[3].kleur, 0.34, KLASSEN[4].kleur]
   ];
 
@@ -74,21 +74,68 @@
     const naam = sd ? fs[0]?.properties.stadsdeelnaam : null;
     document.getElementById('stat-scope').textContent = sd ? `(stadsdeel ${naam})` : '(heel Amsterdam)';
 
-    const top = fs.filter(f => f.properties.status === 'waarde')
-      .sort((a, b) => b.properties.m2_per_inwoner - a.properties.m2_per_inwoner).slice(0, 10);
-    const ol = document.getElementById('top10');
-    ol.innerHTML = '';
-    top.forEach(f => {
-      const p = f.properties, li = document.createElement('li');
-      li.innerHTML = `<span class="naam">${p.buurtnaam}</span><span class="val">${nf(p.m2_per_inwoner, 2)}</span><span class="sd">${p.stadsdeelnaam} · ${nf(p.terras_m2)} m² · ${nf(p.inwoners)} inw.</span>`;
-      li.onclick = () => {
-        map.fitBounds(bbox[p.buurtcode], { padding: 60, maxZoom: 16 });
-        const b = bbox[p.buurtcode];
-        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]).setHTML(popupHTML(p)).addTo(map);
-      };
-      ol.appendChild(li);
-    });
+    huidigSd = sd;
+    renderChart();
   }
+
+  // ---------- grafiek: meeste en minste terras
+  let huidigSd = '', modus = 'inw';
+  const klasseKleur = p => p.status !== 'waarde' ? null
+    : p.terras_m2 <= 0 ? NUL_KLEUR
+    : KLASSEN.find(k => p.m2_per_inwoner < k.max).kleur;
+
+  function zoomNaar(p) {
+    const b = bbox[p.buurtcode];
+    map.fitBounds(b, { padding: 60, maxZoom: 16 });
+    new maplibregl.Popup({ maxWidth: '280px' }).setLngLat([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]).setHTML(popupHTML(p)).addTo(map);
+  }
+
+  function groep(titel, lijst, waarde, fmt) {
+    const max = Math.max(...lijst.map(waarde), 0) || 1;
+    const div = document.createElement('div');
+    div.className = 'grp';
+    div.innerHTML = `<h3>${titel}</h3>`;
+    lijst.forEach((f, i) => {
+      const p = f.properties, v = waarde(f), kleur = klasseKleur(p);
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'bar-row';
+      row.title = `${p.buurtnaam} (${p.wijknaam}, ${p.stadsdeelnaam})\n${nf(p.terras_m2)} m² terras · ${nf(p.aantal_terrassen)} terrassen · ${nf(p.inwoners)} inwoners\nm² per inwoner: ${p.status === 'waarde' ? nf(p.m2_per_inwoner, 3) : 'n.v.t.'}\nKlik om in te zoomen`;
+      row.innerHTML = `<span class="bar-lbl"><span class="rk">${i + 1}.</span> ${p.buurtnaam} <small>${p.stadsdeelnaam}</small></span>
+        <span class="bar-line"><span class="bar ${kleur ? '' : 'hatch'}" style="width:max(3px, calc((100% - 70px) * ${v / max}));${kleur ? `background:${kleur}` : ''}"></span><span class="bar-val">${fmt(v)}</span></span>`;
+      row.onclick = () => zoomNaar(p);
+      div.appendChild(row);
+    });
+    return div;
+  }
+
+  function renderChart() {
+    const fs = buurten.features.filter(f => (!huidigSd || f.properties.stadsdeelcode === huidigSd) && f.properties.aantal_terrassen > 0);
+    const el = document.getElementById('chart'), note = document.getElementById('chart-note');
+    el.innerHTML = '';
+    let lijst, waarde, fmt, eenheid;
+    if (modus === 'inw') {
+      lijst = fs.filter(f => f.properties.status === 'waarde');
+      waarde = f => f.properties.m2_per_inwoner; fmt = v => nf(v, v < 0.1 ? 3 : 2); eenheid = 'm² per inwoner';
+    } else {
+      lijst = fs; waarde = f => f.properties.terras_m2; fmt = v => nf(v) + ' m²'; eenheid = 'm² terras';
+    }
+    lijst = [...lijst].sort((a, b) => waarde(b) - waarde(a));
+    const n = Math.min(10, Math.floor(lijst.length / 2));
+    el.appendChild(groep(`Meeste terras <small>(${eenheid})</small>`, lijst.slice(0, n), waarde, fmt));
+    el.appendChild(groep(`Minste terras <small>(${eenheid})</small>`, lijst.slice(-n).reverse(), waarde, fmt));
+    const scope = huidigSd ? 'in dit stadsdeel' : 'in Amsterdam';
+    const nul = buurten.features.filter(f => (!huidigSd || f.properties.stadsdeelcode === huidigSd) && f.properties.aantal_terrassen === 0 && f.properties.status === 'waarde').length;
+    note.innerHTML = `Alleen buurten met minstens één terras${modus === 'inw' ? ' en 100 of meer inwoners' : ''} ${scope}. ` +
+      `${nf(nul)} buurten met inwoners hebben geen terras. Elke groep heeft een eigen schaal; de kleur is de klasse op de kaart` +
+      `${modus === 'tot' ? ' (gearceerd = n.v.t., minder dan 100 inwoners)' : ''}. Klik op een balk om in te zoomen.`;
+  }
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    modus = b.dataset.mode;
+    document.querySelectorAll('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    renderChart();
+  }));
 
   map.on('load', async () => {
     map.addImage('hatch', hatchImage());

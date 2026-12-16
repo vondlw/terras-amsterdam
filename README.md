@@ -15,6 +15,7 @@ scripts/bereken_buurten.py       berekening raw -> processed
 ## Methode
 
 - Terrassen: horeca-exploitatievergunningen met terrasgeometrie; vergunningen met einddatum vóór de peildatum tellen niet mee.
+- Handmatige uitsluitingen: vergunningen in `data/uitsluitingen.csv` (bv. geen publiek terras) tellen niet mee. Voeg een regel toe met het `id` van de vergunning (te vinden in `data/processed/terrassen_wgs84.geojson`) en draai het script opnieuw.
 - Oppervlakte = oppervlakte van de terrasgeometrie in RD New (EPSG:28992).
 - Elk terras hoort bij de buurt waarin het terrasvlak (representatief punt) ligt.
 - Inwoners: BBGA `BEVTOTAAL` (1 januari 2026).
