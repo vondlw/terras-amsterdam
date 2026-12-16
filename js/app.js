@@ -139,7 +139,7 @@
 
   map.on('load', async () => {
     map.addImage('hatch', hatchImage());
-    buurten = await fetch('data/processed/buurten_terras_wgs84.geojson').then(r => r.json());
+    buurten = await fetch('data/processed/buurten_terras_wgs84.geojson?v=2').then(r => r.json());
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
 
     const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
@@ -152,7 +152,7 @@
       paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
 
-    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson' });
+    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson?v=2' });
     map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
       layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
     map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
