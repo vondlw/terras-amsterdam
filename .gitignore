@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+# ruwe downloads niet in git; wel de uitleg en het downloadscript
+data/raw/*
+!data/raw/README.md
+!data/raw/_download.py

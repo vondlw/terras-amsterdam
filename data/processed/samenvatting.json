@@ -1,0 +1,162 @@
+{
+ "peildatum": "2026-12-16",
+ "bbga_jaar": 2026,
+ "terrassen_met_geometrie": 2407,
+ "verlopen_uitgesloten": 44,
+ "nul_oppervlak_uitgesloten": 0,
+ "terrassen_gebruikt": 2363,
+ "via_locatie_gekoppeld": 1,
+ "niet_gekoppeld": 0,
+ "totaal_m2": 138591.0,
+ "totaal_m2_gekoppeld": 138591.3,
+ "inwoners_totaal": 941873,
+ "stad_m2_per_inwoner": 0.1471,
+ "buurten": 518,
+ "buurten_met_waarde": 442,
+ "buurten_nvt": 76,
+ "buurten_met_waarde_zonder_terras": 121,
+ "quantielen_m2_per_inwoner": {
+  "0.0": 0.0,
+  "0.1": 0.0,
+  "0.2": 0.0,
+  "0.25": 0.0,
+  "0.4": 0.0259,
+  "0.5": 0.0492,
+  "0.6": 0.0835,
+  "0.75": 0.1736,
+  "0.8": 0.2314,
+  "0.9": 0.5381,
+  "0.95": 1.1118,
+  "1.0": 5.5964
+ },
+ "top10": [
+  {
+   "buurtcode": "NP01",
+   "buurtnaam": "Hamerstraatkwartier-West",
+   "stadsdeelnaam": "Noord",
+   "inwoners": 417,
+   "terras_m2": 2333.7,
+   "m2_per_inwoner": 5.5964
+  },
+  {
+   "buurtcode": "AH05",
+   "buurtnaam": "Leidsebuurt-Zuidwest",
+   "stadsdeelnaam": "Centrum",
+   "inwoners": 179,
+   "terras_m2": 966.0,
+   "m2_per_inwoner": 5.3966
+  },
+  {
+   "buurtcode": "KP01",
+   "buurtnaam": "Zuidas-Noord",
+   "stadsdeelnaam": "Zuid",
+   "inwoners": 537,
+   "terras_m2": 1933.6,
+   "m2_per_inwoner": 3.6007
+  },
+  {
+   "buurtcode": "KA06",
+   "buurtnaam": "Bedrijventerrein Schinkel",
+   "stadsdeelnaam": "Zuid",
+   "inwoners": 286,
+   "terras_m2": 826.5,
+   "m2_per_inwoner": 2.8899
+  },
+  {
+   "buurtcode": "AH06",
+   "buurtnaam": "Leidsebuurt-Zuidoost",
+   "stadsdeelnaam": "Centrum",
+   "inwoners": 298,
+   "terras_m2": 854.3,
+   "m2_per_inwoner": 2.8668
+  },
+  {
+   "buurtcode": "AF01",
+   "buurtnaam": "Oosterdokseiland",
+   "stadsdeelnaam": "Centrum",
+   "inwoners": 507,
+   "terras_m2": 1319.4,
+   "m2_per_inwoner": 2.6024
+  },
+  {
+   "buurtcode": "SE01",
+   "buurtnaam": "Aetsveldsepolder",
+   "stadsdeelnaam": "Weesp",
+   "inwoners": 444,
+   "terras_m2": 1108.0,
+   "m2_per_inwoner": 2.4955
+  },
+  {
+   "buurtcode": "AG02",
+   "buurtnaam": "Geelvinckbuurt",
+   "stadsdeelnaam": "Centrum",
+   "inwoners": 325,
+   "terras_m2": 750.7,
+   "m2_per_inwoner": 2.3098
+  },
+  {
+   "buurtcode": "AG03",
+   "buurtnaam": "Rembrandtplein e.o.",
+   "stadsdeelnaam": "Centrum",
+   "inwoners": 826,
+   "terras_m2": 1835.4,
+   "m2_per_inwoner": 2.222
+  },
+  {
+   "buurtcode": "FH01",
+   "buurtnaam": "Bedrijvencentrum Osdorp",
+   "stadsdeelnaam": "Nieuw-West",
+   "inwoners": 121,
+   "terras_m2": 264.0,
+   "m2_per_inwoner": 2.1818
+  }
+ ],
+ "bottom5_met_terras": [
+  {
+   "buurtcode": "TC02",
+   "buurtnaam": "F-buurt",
+   "stadsdeelnaam": "Zuidoost",
+   "inwoners": 4385,
+   "terras_m2": 6.0,
+   "m2_per_inwoner": 0.0014
+  },
+  {
+   "buurtcode": "ES01",
+   "buurtnaam": "Lootsbuurt",
+   "stadsdeelnaam": "West",
+   "inwoners": 1849,
+   "terras_m2": 3.4,
+   "m2_per_inwoner": 0.0018
+  },
+  {
+   "buurtcode": "ER02",
+   "buurtnaam": "Paramariboplein e.o.",
+   "stadsdeelnaam": "West",
+   "inwoners": 3705,
+   "terras_m2": 9.0,
+   "m2_per_inwoner": 0.0024
+  },
+  {
+   "buurtcode": "EK04",
+   "buurtnaam": "John Franklinbuurt",
+   "stadsdeelnaam": "West",
+   "inwoners": 1831,
+   "terras_m2": 4.5,
+   "m2_per_inwoner": 0.0025
+  },
+  {
+   "buurtcode": "EB04",
+   "buurtnaam": "Spaarndammerbuurt-Noordwest",
+   "stadsdeelnaam": "West",
+   "inwoners": 1885,
+   "terras_m2": 6.0,
+   "m2_per_inwoner": 0.0032
+  }
+ ],
+ "geometrie_vereenvoudigd": false,
+ "bestanden_bytes": {
+  "buurten_terras_wgs84.geojson": 822941,
+  "buurten_terras.csv": 45760,
+  "terrassen_wgs84.geojson": 1809198
+ }
+}

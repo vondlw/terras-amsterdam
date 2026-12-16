@@ -1,0 +1,47 @@
+# Terras GIS – m² terras per inwoner per buurt (Amsterdam)
+
+Een statische kaartviewer (MapLibre GL JS + OpenFreeMap) die per Amsterdamse buurt laat zien hoeveel m² vergund terras er is per inwoner.
+Geïnspireerd door <https://nicovangog.github.io/terrasenm2adam/>.
+
+## Opbouw
+
+```
+index.html, css/, js/            viewer (werkt als statische site, ook op GitHub Pages)
+data/processed/                  invoer voor de viewer (+ buurten_terras.csv, samenvatting.json)
+data/raw/                        ruwe downloads van api.data.amsterdam.nl (niet in git; zie data/raw/README.md)
+scripts/bereken_buurten.py       berekening raw -> processed
+```
+
+## Methode
+
+- Terrassen: horeca-exploitatievergunningen met terrasgeometrie; vergunningen met einddatum vóór de peildatum tellen niet mee.
+- Oppervlakte = oppervlakte van de terrasgeometrie in RD New (EPSG:28992).
+- Elk terras hoort bij de buurt waarin het terrasvlak (representatief punt) ligt.
+- Inwoners: BBGA `BEVTOTAAL` (1 januari 2026).
+- Buurten met minder dan 100 inwoners: m² per inwoner = n.v.t. (terras-m² blijft zichtbaar).
+
+## Data verversen
+
+Vanuit deze map (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install requests geopandas pandas shapely pyogrio
+.venv\Scripts\python data\raw\_download.py data\raw
+.venv\Scripts\python scripts\bereken_buurten.py 2026-12-16
+```
+
+Het argument van `bereken_buurten.py` is de peildatum (vergunningen die daarvóór verlopen zijn, tellen niet mee). Pas zo nodig ook de footer in `index.html` aan.
+
+## Lokaal draaien
+
+```powershell
+.venv\Scripts\python -m http.server 8000
+```
+
+Open daarna <http://localhost:8000>. Direct dubbelklikken op `index.html` werkt niet, omdat de browser dan de GeoJSON-bestanden niet mag laden.
+
+## Bronnen
+
+- Horeca exploitatievergunningen, Gebieden en BBGA: <https://api.data.amsterdam.nl/v1/> (gemeente Amsterdam)
+- Achtergrondkaart: OpenFreeMap, © OpenStreetMap-bijdragers

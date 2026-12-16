@@ -1,0 +1,519 @@
+﻿buurtcode;buurtnaam;wijkcode;wijknaam;stadsdeelcode;stadsdeelnaam;inwoners;inwoners_jaar;aantal_terrassen;terras_m2;m2_per_inwoner;m2_per_1000_inwoners;status
+AA01;Planciusbuurt-Noord;AA;Haarlemmerbuurt;A;Centrum;338;2026;0;0.0;0.0;0.0;waarde
+AA02;Westelijke eilanden;AA;Haarlemmerbuurt;A;Centrum;2888;2026;4;166.7;0.0577;57.7;waarde
+AA03;Westerdokseiland;AA;Haarlemmerbuurt;A;Centrum;1791;2026;7;1036.0;0.5784;578.4;waarde
+AA04;Planciusbuurt-Zuid;AA;Haarlemmerbuurt;A;Centrum;154;2026;3;135.7;0.8812;881.2;waarde
+AA05;Haarlemmerbuurt-West;AA;Haarlemmerbuurt;A;Centrum;2406;2026;16;216.7;0.0901;90.1;waarde
+AA06;Haarlemmerbuurt-Oost;AA;Haarlemmerbuurt;A;Centrum;1493;2026;17;364.7;0.2443;244.3;waarde
+AB01;Marnixbuurt-Noord;AB;Jordaan;A;Centrum;1448;2026;4;34.5;0.0238;23.8;waarde
+AB02;Driehoekbuurt;AB;Jordaan;A;Centrum;2710;2026;9;148.2;0.0547;54.7;waarde
+AB03;Anjeliersbuurt-Noord;AB;Jordaan;A;Centrum;2043;2026;25;304.3;0.1489;148.9;waarde
+AB04;Zaagpoortbuurt;AB;Jordaan;A;Centrum;902;2026;3;44.1;0.0489;48.9;waarde
+AB05;Anjeliersbuurt-Zuid;AB;Jordaan;A;Centrum;2917;2026;20;229.4;0.0786;78.6;waarde
+AB06;Marnixbuurt-Midden;AB;Jordaan;A;Centrum;194;2026;5;194.0;1.0;1000.0;waarde
+AB07;Bloemgrachtbuurt;AB;Jordaan;A;Centrum;2979;2026;22;273.0;0.0916;91.6;waarde
+AB08;Groenmarktkadebuurt;AB;Jordaan;A;Centrum;321;2026;3;500.5;1.5592;1559.2;waarde
+AB09;Marnixbuurt-Zuid;AB;Jordaan;A;Centrum;661;2026;0;0.0;0.0;0.0;waarde
+AB10;Elandsgrachtbuurt;AB;Jordaan;A;Centrum;4286;2026;25;197.2;0.046;46.0;waarde
+AB11;Passeerdersgrachtbuurt;AB;Jordaan;A;Centrum;898;2026;7;87.8;0.0978;97.8;waarde
+AC01;Langestraat e.o.;AC;Grachtengordel-West;A;Centrum;1894;2026;8;66.9;0.0353;35.3;waarde
+AC02;Leliegracht e.o.;AC;Grachtengordel-West;A;Centrum;1823;2026;17;474.5;0.2603;260.3;waarde
+AC03;Felix Meritisbuurt;AC;Grachtengordel-West;A;Centrum;2047;2026;35;447.5;0.2186;218.6;waarde
+AC04;Leidsegracht-Noord;AC;Grachtengordel-West;A;Centrum;704;2026;6;68.5;0.0973;97.3;waarde
+AD01;Stationsplein e.o.;AD;Burgwallen-Nieuwe Zijde;A;Centrum;0;2026;3;448.4;;;n.v.t. (< 100 inwoners)
+AD02;Hemelrijk;AD;Burgwallen-Nieuwe Zijde;A;Centrum;597;2026;24;740.8;1.2409;1240.9;waarde
+AD03;Nieuwendijk-Noord;AD;Burgwallen-Nieuwe Zijde;A;Centrum;501;2026;23;521.1;1.0401;1040.1;waarde
+AD04;Spuistraat-Noord;AD;Burgwallen-Nieuwe Zijde;A;Centrum;811;2026;23;409.6;0.5051;505.1;waarde
+AD05;Nieuwe Kerk e.o.;AD;Burgwallen-Nieuwe Zijde;A;Centrum;815;2026;48;772.7;0.9481;948.1;waarde
+AD06;Spuistraat-Zuid;AD;Burgwallen-Nieuwe Zijde;A;Centrum;770;2026;37;715.6;0.9294;929.4;waarde
+AD07;Begijnhofbuurt;AD;Burgwallen-Nieuwe Zijde;A;Centrum;476;2026;24;572.6;1.2029;1202.9;waarde
+AD08;Kalverdriehoek;AD;Burgwallen-Nieuwe Zijde;A;Centrum;354;2026;13;236.3;0.6675;667.5;waarde
+AE01;Kop Zeedijk;AE;Burgwallen-Oude Zijde;A;Centrum;1160;2026;49;685.4;0.5909;590.9;waarde
+AE02;Oude Kerk e.o.;AE;Burgwallen-Oude Zijde;A;Centrum;753;2026;31;991.9;1.3173;1317.3;waarde
+AE03;Burgwallen-Oost;AE;Burgwallen-Oude Zijde;A;Centrum;1670;2026;34;273.2;0.1636;163.6;waarde
+AE04;Nes e.o.;AE;Burgwallen-Oude Zijde;A;Centrum;417;2026;31;741.7;1.7787;1778.7;waarde
+AE05;BG-terrein e.o.;AE;Burgwallen-Oude Zijde;A;Centrum;684;2026;14;341.8;0.4997;499.7;waarde
+AF01;Oosterdokseiland;AF;Nieuwmarkt/Lastage;A;Centrum;507;2026;12;1319.4;2.6024;2602.4;waarde
+AF02;Lastage;AF;Nieuwmarkt/Lastage;A;Centrum;1104;2026;10;148.6;0.1346;134.6;waarde
+AF03;Scheepvaarthuisbuurt;AF;Nieuwmarkt/Lastage;A;Centrum;724;2026;0;0.0;0.0;0.0;waarde
+AF04;Rapenburg;AF;Nieuwmarkt/Lastage;A;Centrum;1063;2026;5;78.6;0.0739;73.9;waarde
+AF05;Nieuwmarkt;AF;Nieuwmarkt/Lastage;A;Centrum;1610;2026;12;363.2;0.2256;225.6;waarde
+AF06;Uilenburg;AF;Nieuwmarkt/Lastage;A;Centrum;1245;2026;3;80.2;0.0644;64.4;waarde
+AF07;Valkenburg;AF;Nieuwmarkt/Lastage;A;Centrum;1216;2026;5;148.5;0.1221;122.1;waarde
+AF08;Zuiderkerkbuurt;AF;Nieuwmarkt/Lastage;A;Centrum;1602;2026;12;185.5;0.1158;115.8;waarde
+AF09;Waterloopleinbuurt;AF;Nieuwmarkt/Lastage;A;Centrum;899;2026;13;749.2;0.8334;833.4;waarde
+AG01;Leidsegracht-Zuid;AG;Grachtengordel-Zuid;A;Centrum;726;2026;9;125.0;0.1722;172.2;waarde
+AG02;Geelvinckbuurt;AG;Grachtengordel-Zuid;A;Centrum;325;2026;38;750.7;2.3098;2309.8;waarde
+AG03;Rembrandtplein e.o.;AG;Grachtengordel-Zuid;A;Centrum;826;2026;71;1835.4;2.222;2222.0;waarde
+AG04;Spiegelbuurt;AG;Grachtengordel-Zuid;A;Centrum;870;2026;9;77.2;0.0887;88.7;waarde
+AG05;Vijzelstraatbuurt;AG;Grachtengordel-Zuid;A;Centrum;1377;2026;12;85.7;0.0622;62.2;waarde
+AG06;Amstelveldbuurt;AG;Grachtengordel-Zuid;A;Centrum;1543;2026;12;520.1;0.3371;337.1;waarde
+AH01;Leidsebuurt-Noordwest;AH;De Weteringschans;A;Centrum;294;2026;11;633.9;2.1561;2156.1;waarde
+AH02;Leidsebuurt-Noordoost;AH;De Weteringschans;A;Centrum;1093;2026;79;1208.0;1.1052;1105.2;waarde
+AH03;Weteringbuurt;AH;De Weteringschans;A;Centrum;2383;2026;8;155.2;0.0651;65.1;waarde
+AH04;Utrechtsebuurt-Zuid;AH;De Weteringschans;A;Centrum;1198;2026;6;64.9;0.0542;54.2;waarde
+AH05;Leidsebuurt-Zuidwest;AH;De Weteringschans;A;Centrum;179;2026;10;966.0;5.3966;5396.6;waarde
+AH06;Leidsebuurt-Zuidoost;AH;De Weteringschans;A;Centrum;298;2026;11;854.3;2.8668;2866.8;waarde
+AH07;Den Texbuurt;AH;De Weteringschans;A;Centrum;1085;2026;7;91.4;0.0842;84.2;waarde
+AH08;Frederikspleinbuurt;AH;De Weteringschans;A;Centrum;958;2026;2;58.5;0.0611;61.1;waarde
+AJ01;Weesperbuurt;AJ;Weesperbuurt/Plantage;A;Centrum;3193;2026;14;747.4;0.2341;234.1;waarde
+AJ02;Plantage;AJ;Weesperbuurt/Plantage;A;Centrum;2373;2026;19;1697.9;0.7155;715.5;waarde
+AJ03;Sarphatistrook;AJ;Weesperbuurt/Plantage;A;Centrum;1928;2026;7;399.6;0.2073;207.3;waarde
+AJ04;Alexanderplein e.o.;AJ;Weesperbuurt/Plantage;A;Centrum;393;2026;2;88.1;0.2242;224.2;waarde
+AK01;Marine-Etablissement;AK;Oostelijke Eilanden/Kadijken;A;Centrum;93;2026;6;661.8;;;n.v.t. (< 100 inwoners)
+AK02;Kattenburg;AK;Oostelijke Eilanden/Kadijken;A;Centrum;1787;2026;1;33.6;0.0188;18.8;waarde
+AK03;Wittenburg;AK;Oostelijke Eilanden/Kadijken;A;Centrum;2559;2026;2;32.0;0.0125;12.5;waarde
+AK04;Oostenburg;AK;Oostelijke Eilanden/Kadijken;A;Centrum;3749;2026;9;869.3;0.2319;231.9;waarde
+AK05;Czaar Peterbuurt;AK;Oostelijke Eilanden/Kadijken;A;Centrum;2287;2026;11;369.5;0.1616;161.6;waarde
+AK06;Het Funen;AK;Oostelijke Eilanden/Kadijken;A;Centrum;1265;2026;2;132.0;0.1043;104.3;waarde
+AK07;Kadijken;AK;Oostelijke Eilanden/Kadijken;A;Centrum;2836;2026;6;287.6;0.1014;101.4;waarde
+AK08;Kazernebuurt;AK;Oostelijke Eilanden/Kadijken;A;Centrum;910;2026;2;375.7;0.4129;412.9;waarde
+BA01;Afrikahaven;BA;Havens-West;B;Westpoort;5;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BA02;Amerikahaven;BA;Havens-West;B;Westpoort;4;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BA03;Westhaven-Noord;BA;Havens-West;B;Westpoort;7;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BA04;Petroleumhaven;BA;Havens-West;B;Westpoort;1;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BA05;Vervoerscentrum;BA;Havens-West;B;Westpoort;1;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BA06;Westhaven-Zuid;BA;Havens-West;B;Westpoort;11;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BB01;Coenhaven;BB;Coenhaven/Minervahaven;B;Westpoort;1237;2026;1;214.6;0.1735;173.5;waarde
+BB02;Vlothaven;BB;Coenhaven/Minervahaven;B;Westpoort;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BB03;Minervahaven-Noordoost;BB;Coenhaven/Minervahaven;B;Westpoort;837;2026;1;44.0;0.0526;52.6;waarde
+BB04;Minervahaven-Noordwest;BB;Coenhaven/Minervahaven;B;Westpoort;1;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BB05;Minervahaven-Zuidwest;BB;Coenhaven/Minervahaven;B;Westpoort;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BB06;Minervahaven-Zuidoost;BB;Coenhaven/Minervahaven;B;Westpoort;9;2026;5;456.3;;;n.v.t. (< 100 inwoners)
+BB07;Alfa-driehoek;BB;Coenhaven/Minervahaven;B;Westpoort;3;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+BB08;Hemknoop-Noord;BB;Coenhaven/Minervahaven;B;Westpoort;3;2026;1;3161.4;;;n.v.t. (< 100 inwoners)
+EA01;Isolatorbuurt;EA;Sloterdijk-West;E;West;53;2026;2;135.4;;;n.v.t. (< 100 inwoners)
+EA02;Contactbuurt;EA;Sloterdijk-West;E;West;521;2026;1;48.2;0.0925;92.5;waarde
+EA03;Woon- en Groengebied Sloterdijk;EA;Sloterdijk-West;E;West;1501;2026;0;0.0;0.0;0.0;waarde
+EB01;Hemknoop-Zuid;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+EB02;Overbraker Binnenpolder;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;5;2026;1;790.0;;;n.v.t. (< 100 inwoners)
+EB03;Zaanstraat emplacement;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+EB04;Spaarndammerbuurt-Noordwest;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1885;2026;1;6.0;0.0032;3.2;waarde
+EB05;Spaarndammerbuurt-Midden;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1399;2026;2;20.8;0.0149;14.9;waarde
+EB06;Spaarndammerbuurt-Zuidwest;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1839;2026;3;64.4;0.035;35.0;waarde
+EB07;Spaarndammerbuurt-Noordoost;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;2548;2026;2;49.8;0.0195;19.5;waarde
+EB08;Zeeheldenbuurt;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1917;2026;4;88.7;0.0463;46.3;waarde
+EB09;Westergasfabriek;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;3;2026;13;2960.0;;;n.v.t. (< 100 inwoners)
+EB10;Spaarndammerbuurt-Zuidoost;EB;Spaarndammerbuurt/Zeeheldenbuurt;E;West;1014;2026;1;42.8;0.0422;42.2;waarde
+EC01;Houthavens-West;EC;Houthavens;E;West;4950;2026;4;871.9;0.1761;176.1;waarde
+EC02;Houthavens-Oost;EC;Houthavens;E;West;626;2026;0;0.0;0.0;0.0;waarde
+ED01;Kolenkitbuurt-Noord;ED;De Kolenkit;E;West;4637;2026;2;104.2;0.0225;22.5;waarde
+ED02;Kolenkitbuurt-Zuid;ED;De Kolenkit;E;West;2212;2026;3;44.6;0.0202;20.2;waarde
+ED03;Laan van Spartaan;ED;De Kolenkit;E;West;2773;2026;0;0.0;0.0;0.0;waarde
+ED04;Robert Scottbuurt-West;ED;De Kolenkit;E;West;2149;2026;2;347.8;0.1618;161.8;waarde
+EE01;Bosleeuw;EE;Landlust;E;West;5464;2026;10;196.5;0.036;36.0;waarde
+EE02;Gibraltarbuurt;EE;Landlust;E;West;4114;2026;6;187.8;0.0456;45.6;waarde
+EE03;Bedrijventerrein Landlust;EE;Landlust;E;West;573;2026;0;0.0;0.0;0.0;waarde
+EE04;Landlust-Noord;EE;Landlust;E;West;2272;2026;4;145.8;0.0642;64.2;waarde
+EE05;Erasmusparkbuurt-Oost;EE;Landlust;E;West;1781;2026;2;31.2;0.0175;17.5;waarde
+EE06;Landlust-Zuid;EE;Landlust;E;West;4037;2026;6;166.0;0.0411;41.1;waarde
+EF01;Robert Scottbuurt-Oost;EF;Erasmuspark;E;West;1652;2026;3;44.7;0.0271;27.1;waarde
+EF02;Erasmusparkbuurt-West;EF;Erasmuspark;E;West;3899;2026;7;174.4;0.0447;44.7;waarde
+EG01;Bedrijvencentrum Westerkwartier;EG;Centrale Markt;E;West;61;2026;1;60.5;;;n.v.t. (< 100 inwoners)
+EG02;GWL-terrein;EG;Centrale Markt;E;West;1205;2026;1;150.6;0.125;125.0;waarde
+EG03;Markthallen;EG;Centrale Markt;E;West;15;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+EG04;Marcanti;EG;Centrale Markt;E;West;1024;2026;0;0.0;0.0;0.0;waarde
+EH01;Westerstaatsman;EH;Staatsliedenbuurt;E;West;2778;2026;4;57.6;0.0207;20.7;waarde
+EH02;Fannius Scholtenbuurt;EH;Staatsliedenbuurt;E;West;3628;2026;10;208.8;0.0576;57.6;waarde
+EH03;Staatsliedenbuurt-Noordoost;EH;Staatsliedenbuurt;E;West;1212;2026;4;106.6;0.088;88.0;waarde
+EH04;De Wittenbuurt-Noord;EH;Staatsliedenbuurt;E;West;1336;2026;3;52.7;0.0394;39.4;waarde
+EH05;De Wittenbuurt-Zuid;EH;Staatsliedenbuurt;E;West;717;2026;1;68.7;0.0958;95.8;waarde
+EH06;Buyskade e.o.;EH;Staatsliedenbuurt;E;West;3062;2026;4;112.1;0.0366;36.6;waarde
+EJ01;Frederik Hendrikbuurt-Noord;EJ;Frederik Hendrikbuurt;E;West;3743;2026;2;38.3;0.0102;10.2;waarde
+EJ02;Frederik Hendrikbuurt-Zuidwest;EJ;Frederik Hendrikbuurt;E;West;1238;2026;1;37.1;0.03;30.0;waarde
+EJ03;Frederik Hendrikbuurt-Zuidoost;EJ;Frederik Hendrikbuurt;E;West;3120;2026;7;171.5;0.055;55.0;waarde
+EK01;Mercatorpark;EK;Van Galenbuurt;E;West;3004;2026;2;776.1;0.2584;258.4;waarde
+EK02;Orteliusbuurt-Noord;EK;Van Galenbuurt;E;West;1278;2026;0;0.0;0.0;0.0;waarde
+EK03;Jan Maijenbuurt;EK;Van Galenbuurt;E;West;2167;2026;2;30.6;0.0141;14.1;waarde
+EK04;John Franklinbuurt;EK;Van Galenbuurt;E;West;1831;2026;1;4.5;0.0025;2.5;waarde
+EL01;Pieter van der Doesbuurt;EL;Geuzenbuurt;E;West;1801;2026;3;79.6;0.0442;44.2;waarde
+EL02;Trompbuurt;EL;Geuzenbuurt;E;West;2963;2026;3;55.0;0.0186;18.6;waarde
+EL03;Geuzenhofbuurt;EL;Geuzenbuurt;E;West;1638;2026;1;26.4;0.0161;16.1;waarde
+EM01;Orteliusbuurt-Midden;EM;Hoofdweg e.o.;E;West;1828;2026;2;28.6;0.0156;15.6;waarde
+EM02;Balboaplein e.o.;EM;Hoofdweg e.o.;E;West;2877;2026;12;492.6;0.1712;171.2;waarde
+EM03;Orteliusbuurt-Zuid;EM;Hoofdweg e.o.;E;West;1840;2026;4;294.7;0.1602;160.2;waarde
+EM04;Columbusplein e.o.;EM;Hoofdweg e.o.;E;West;3374;2026;8;218.3;0.0647;64.7;waarde
+EN01;Filips van Almondekwartier;EN;Chassébuurt;E;West;1088;2026;4;208.2;0.1914;191.4;waarde
+EN02;Kortenaerkwartier;EN;Chassébuurt;E;West;2154;2026;6;319.0;0.1481;148.1;waarde
+EN03;Van Brakelkwartier;EN;Chassébuurt;E;West;982;2026;1;190.5;0.194;194.0;waarde
+EN04;De Wester Quartier;EN;Chassébuurt;E;West;1703;2026;3;62.5;0.0367;36.7;waarde
+EP01;Bellamybuurt-Noord;EP;Bellamybuurt;E;West;2382;2026;6;165.0;0.0693;69.3;waarde
+EP02;Bellamybuurt-Zuid;EP;Bellamybuurt;E;West;3890;2026;10;547.1;0.1406;140.6;waarde
+EQ01;Da Costabuurt-Noord;EQ;Da Costabuurt;E;West;4633;2026;18;385.6;0.0832;83.2;waarde
+ER01;Postjeskade e.o.;ER;Westindische Buurt;E;West;2913;2026;0;0.0;0.0;0.0;waarde
+ER02;Paramariboplein e.o.;ER;Westindische Buurt;E;West;3705;2026;1;9.0;0.0024;2.4;waarde
+ES01;Lootsbuurt;ES;Van Lennepbuurt;E;West;1849;2026;1;3.4;0.0018;1.8;waarde
+ES02;Borgerbuurt;ES;Van Lennepbuurt;E;West;2791;2026;3;104.3;0.0374;37.4;waarde
+ES03;Da Costabuurt-Zuid;ES;Van Lennepbuurt;E;West;2201;2026;6;113.5;0.0516;51.6;waarde
+ET01;Cremerbuurt-West;ET;Overtoomse Sluis;E;West;5540;2026;13;227.9;0.0411;41.1;waarde
+ET02;Vondelparkbuurt-West;ET;Overtoomse Sluis;E;West;2085;2026;11;166.1;0.0797;79.7;waarde
+EU01;Cremerbuurt-Oost;EU;Helmersbuurt;E;West;2179;2026;8;83.3;0.0382;38.2;waarde
+EU02;WG-terrein;EU;Helmersbuurt;E;West;2505;2026;6;95.0;0.0379;37.9;waarde
+EU03;Helmersbuurt-Oost;EU;Helmersbuurt;E;West;2585;2026;12;316.2;0.1223;122.3;waarde
+EV01;Vondelparkbuurt-Midden;EV;Vondelparkbuurt;E;West;908;2026;1;13.7;0.0151;15.1;waarde
+EV02;Vondelparkbuurt-Oost;EV;Vondelparkbuurt;E;West;896;2026;6;763.8;0.8525;852.5;waarde
+FA01;Sloterdijk De Heining;FA;Sloterdijk Nieuw-West;F;Nieuw-West;27;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA02;Sloterdijk Poort-Noord;FA;Sloterdijk Nieuw-West;F;Nieuw-West;20;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA03;Sloterdijk Poort-Zuid;FA;Sloterdijk Nieuw-West;F;Nieuw-West;90;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA04;Sloterdijk Rhônepark;FA;Sloterdijk Nieuw-West;F;Nieuw-West;2;2026;1;57.5;;;n.v.t. (< 100 inwoners)
+FA05;Sloterdijk Donauhoek;FA;Sloterdijk Nieuw-West;F;Nieuw-West;7;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA06;Bretten-West;FA;Sloterdijk Nieuw-West;F;Nieuw-West;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA07;Bretten-Oost;FA;Sloterdijk Nieuw-West;F;Nieuw-West;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FA08;Sloterdijk Stationskwartier;FA;Sloterdijk Nieuw-West;F;Nieuw-West;2808;2026;11;1621.3;0.5774;577.4;waarde
+FB01;Osdorper Binnenpolder;FB;Geuzenveld;F;Nieuw-West;23;2026;2;1124.7;;;n.v.t. (< 100 inwoners)
+FB02;De Eendracht;FB;Geuzenveld;F;Nieuw-West;2434;2026;0;0.0;0.0;0.0;waarde
+FB03;Ruys de Beerenbrouckbuurt;FB;Geuzenveld;F;Nieuw-West;6287;2026;2;33.0;0.0052;5.2;waarde
+FB04;Eendrachtspark;FB;Geuzenveld;F;Nieuw-West;290;2026;0;0.0;0.0;0.0;waarde
+FB05;Van Tijenbuurt;FB;Geuzenveld;F;Nieuw-West;2959;2026;0;0.0;0.0;0.0;waarde
+FB06;Dudokbuurt;FB;Geuzenveld;F;Nieuw-West;3082;2026;3;175.3;0.0569;56.9;waarde
+FB07;Bakemabuurt;FB;Geuzenveld;F;Nieuw-West;3097;2026;0;0.0;0.0;0.0;waarde
+FB08;Wegener Sleeswijkbuurt;FB;Geuzenveld;F;Nieuw-West;1510;2026;0;0.0;0.0;0.0;waarde
+FC01;Jan de Louterbuurt;FC;Slotermeer-West;F;Nieuw-West;3255;2026;5;195.0;0.0599;59.9;waarde
+FC02;Lodewijk van Deysselbuurt;FC;Slotermeer-West;F;Nieuw-West;2981;2026;0;0.0;0.0;0.0;waarde
+FC03;Confuciusbuurt;FC;Slotermeer-West;F;Nieuw-West;3806;2026;1;54.1;0.0142;14.2;waarde
+FD01;Arondeusbuurt;FD;Slotermeer-Noordoost;F;Nieuw-West;2836;2026;1;58.0;0.0205;20.5;waarde
+FD02;Coronelbuurt;FD;Slotermeer-Noordoost;F;Nieuw-West;1567;2026;0;0.0;0.0;0.0;waarde
+FD03;Meerwaldtbuurt;FD;Slotermeer-Noordoost;F;Nieuw-West;2007;2026;0;0.0;0.0;0.0;waarde
+FD04;Dobbebuurt;FD;Slotermeer-Noordoost;F;Nieuw-West;3089;2026;5;425.8;0.1378;137.8;waarde
+FE01;Dichtersbuurt;FE;Slotermeer-Zuidoost;F;Nieuw-West;966;2026;0;0.0;0.0;0.0;waarde
+FE02;Louis Couperusbuurt;FE;Slotermeer-Zuidoost;F;Nieuw-West;2341;2026;0;0.0;0.0;0.0;waarde
+FE03;Noordoever Sloterplas;FE;Slotermeer-Zuidoost;F;Nieuw-West;3383;2026;3;509.4;0.1506;150.6;waarde
+FE04;Sloterpark;FE;Slotermeer-Zuidoost;F;Nieuw-West;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+FF01;Osdorper Bovenpolder;FF;Lutkemeer/Ookmeer;F;Nieuw-West;761;2026;0;0.0;0.0;0.0;waarde
+FF02;Ookmeer;FF;Lutkemeer/Ookmeer;F;Nieuw-West;584;2026;2;239.1;0.4094;409.4;waarde
+FF03;Bedrijvenpark Lutkemeer;FF;Lutkemeer/Ookmeer;F;Nieuw-West;66;2026;1;84.0;;;n.v.t. (< 100 inwoners)
+FG01;Middelveldsche Akerpolder;FG;De Aker;F;Nieuw-West;4116;2026;0;0.0;0.0;0.0;waarde
+FG02;De Aker-West;FG;De Aker;F;Nieuw-West;4523;2026;0;0.0;0.0;0.0;waarde
+FG03;De Aker-Oost;FG;De Aker;F;Nieuw-West;5773;2026;1;167.2;0.029;29.0;waarde
+FH01;Bedrijvencentrum Osdorp;FH;De Punt;F;Nieuw-West;121;2026;3;264.0;2.1818;2181.8;waarde
+FH02;Dijkgraafpleinbuurt;FH;De Punt;F;Nieuw-West;6242;2026;2;57.3;0.0092;9.2;waarde
+FJ01;Reimerswaal;FJ;Osdorp-Midden;F;Nieuw-West;3160;2026;0;0.0;0.0;0.0;waarde
+FJ02;Botteskerkbuurt;FJ;Osdorp-Midden;F;Nieuw-West;3411;2026;1;20.0;0.0059;5.9;waarde
+FJ03;Zuidwestkwadrant-Noord;FJ;Osdorp-Midden;F;Nieuw-West;3005;2026;7;126.4;0.0421;42.1;waarde
+FJ04;Zuidwestkwadrant-Zuid;FJ;Osdorp-Midden;F;Nieuw-West;6158;2026;6;97.1;0.0158;15.8;waarde
+FK01;Wildeman;FK;Osdorp-Oost;F;Nieuw-West;5244;2026;4;58.1;0.0111;11.1;waarde
+FK02;Meer en Oever;FK;Osdorp-Oost;F;Nieuw-West;3052;2026;0;0.0;0.0;0.0;waarde
+FK03;Osdorpplein e.o.;FK;Osdorp-Oost;F;Nieuw-West;4809;2026;11;564.8;0.1174;117.4;waarde
+FK04;Calandlaan/Lelylaan;FK;Osdorp-Oost;F;Nieuw-West;1280;2026;0;0.0;0.0;0.0;waarde
+FK05;Osdorp-Zuidoost;FK;Osdorp-Oost;F;Nieuw-West;4178;2026;3;84.9;0.0203;20.3;waarde
+FL01;Oostoever Sloterplas;FL;Slotervaart-Noord;F;Nieuw-West;2377;2026;0;0.0;0.0;0.0;waarde
+FL02;Emanuel van Meterenbuurt;FL;Slotervaart-Noord;F;Nieuw-West;2338;2026;3;163.3;0.0698;69.8;waarde
+FL03;Jacob Geelbuurt;FL;Slotervaart-Noord;F;Nieuw-West;3211;2026;3;47.9;0.0149;14.9;waarde
+FM01;Lucas/Andreasziekenhuis e.o.;FM;Overtoomse Veld;F;Nieuw-West;1296;2026;1;179.3;0.1383;138.3;waarde
+FM02;Overtoomse Veld-Noord;FM;Overtoomse Veld;F;Nieuw-West;5611;2026;0;0.0;0.0;0.0;waarde
+FM03;Rembrandtpark-Noord;FM;Overtoomse Veld;F;Nieuw-West;1004;2026;2;524.1;0.522;522.0;waarde
+FM04;Overtoomse Veld-Zuid;FM;Overtoomse Veld;F;Nieuw-West;4768;2026;4;391.5;0.0821;82.1;waarde
+FM05;Rembrandtpark-Zuid;FM;Overtoomse Veld;F;Nieuw-West;885;2026;2;357.7;0.4042;404.2;waarde
+FM06;Johan Jongkindbuurt;FM;Overtoomse Veld;F;Nieuw-West;909;2026;0;0.0;0.0;0.0;waarde
+FN01;Louis Crispijnbuurt;FN;Slotervaart-Zuid;F;Nieuw-West;3254;2026;7;234.1;0.0719;71.9;waarde
+FN02;Jacques Veltmanbuurt;FN;Slotervaart-Zuid;F;Nieuw-West;3928;2026;4;123.8;0.0315;31.5;waarde
+FN03;Medisch Centrum Slotervaart;FN;Slotervaart-Zuid;F;Nieuw-West;921;2026;1;248.4;0.2697;269.7;waarde
+FN04;Staalmanbuurt;FN;Slotervaart-Zuid;F;Nieuw-West;3988;2026;4;493.5;0.1237;123.7;waarde
+FP01;Schipluidenbuurt;FP;Westlandgracht;F;Nieuw-West;1868;2026;2;283.3;0.1517;151.7;waarde
+FP02;Koningin Wilhelminaplein;FP;Westlandgracht;F;Nieuw-West;3786;2026;1;100.0;0.0264;26.4;waarde
+FP03;Andreasterrein;FP;Westlandgracht;F;Nieuw-West;1196;2026;1;163.2;0.1365;136.5;waarde
+FP04;Delflandpleinbuurt-West;FP;Westlandgracht;F;Nieuw-West;4732;2026;5;499.4;0.1055;105.5;waarde
+FP05;Delflandpleinbuurt-Oost;FP;Westlandgracht;F;Nieuw-West;2046;2026;0;0.0;0.0;0.0;waarde
+FP06;Riekerhaven;FP;Westlandgracht;F;Nieuw-West;652;2026;1;52.0;0.0798;79.8;waarde
+FQ01;Dorp Sloten;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;745;2026;2;161.1;0.2162;216.2;waarde
+FQ02;Nieuw-Sloten-Noordwest;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;2977;2026;0;0.0;0.0;0.0;waarde
+FQ03;Nieuw-Sloten-Noordoost;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;3222;2026;0;0.0;0.0;0.0;waarde
+FQ04;Nieuw-Sloten-Zuidwest;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;2138;2026;0;0.0;0.0;0.0;waarde
+FQ05;Belgiëplein e.o.;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;1130;2026;1;233.3;0.2065;206.5;waarde
+FQ06;Nieuw-Sloten-Zuidoost;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;2119;2026;0;0.0;0.0;0.0;waarde
+FQ07;Sloterweg e.o.;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;384;2026;1;48.0;0.125;125.0;waarde
+FQ08;Park Haagseweg;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;945;2026;0;0.0;0.0;0.0;waarde
+FQ09;Riekerpolder;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;647;2026;1;45.2;0.0699;69.9;waarde
+FQ10;Nieuwe Meer;FQ;Sloten/Nieuw-Sloten;F;Nieuw-West;184;2026;2;155.2;0.8435;843.5;waarde
+KA01;Westlandgrachtbuurt;KA;Hoofddorppleinbuurt;K;Zuid;3630;2026;6;127.0;0.035;35.0;waarde
+KA02;Surinamepleinbuurt;KA;Hoofddorppleinbuurt;K;Zuid;1355;2026;4;155.8;0.115;115.0;waarde
+KA03;Legmeerpleinbuurt;KA;Hoofddorppleinbuurt;K;Zuid;1640;2026;2;171.4;0.1045;104.5;waarde
+KA04;Aalsmeerwegbuurt-West;KA;Hoofddorppleinbuurt;K;Zuid;2497;2026;8;211.8;0.0848;84.8;waarde
+KA05;Aalsmeerwegbuurt-Oost;KA;Hoofddorppleinbuurt;K;Zuid;2133;2026;4;101.4;0.0475;47.5;waarde
+KA06;Bedrijventerrein Schinkel;KA;Hoofddorppleinbuurt;K;Zuid;286;2026;5;826.5;2.8899;2889.9;waarde
+KB01;Schinkelbuurt-Noord;KB;Schinkelbuurt;K;Zuid;2382;2026;10;303.1;0.1272;127.2;waarde
+KB02;Schinkelbuurt-Zuid;KB;Schinkelbuurt;K;Zuid;1392;2026;5;357.0;0.2565;256.5;waarde
+KC01;Vondelpark-West;KC;Willemspark;K;Zuid;0;2026;1;481.6;;;n.v.t. (< 100 inwoners)
+KC02;Willemsparkbuurt-Noord;KC;Willemspark;K;Zuid;1462;2026;5;457.2;0.3127;312.7;waarde
+KC03;Valeriusbuurt-West;KC;Willemspark;K;Zuid;2565;2026;9;282.2;0.11;110.0;waarde
+KC04;Valeriusbuurt-Oost;KC;Willemspark;K;Zuid;1378;2026;3;136.3;0.0989;98.9;waarde
+KD01;Vondelpark-Oost;KD;Museumkwartier;K;Zuid;1;2026;3;5088.2;;;n.v.t. (< 100 inwoners)
+KD02;Cornelis Schuytbuurt;KD;Museumkwartier;K;Zuid;2825;2026;18;510.7;0.1808;180.8;waarde
+KD03;Concertgebouwbuurt;KD;Museumkwartier;K;Zuid;1826;2026;7;207.0;0.1134;113.4;waarde
+KD04;P.C. Hooftbuurt;KD;Museumkwartier;K;Zuid;856;2026;6;258.2;0.3016;301.6;waarde
+KD05;Museumplein;KD;Museumkwartier;K;Zuid;8;2026;3;639.2;;;n.v.t. (< 100 inwoners)
+KD06;Banpleinbuurt;KD;Museumkwartier;K;Zuid;759;2026;0;0.0;0.0;0.0;waarde
+KD07;Hondecoeterbuurt;KD;Museumkwartier;K;Zuid;1988;2026;3;150.9;0.0759;75.9;waarde
+KD08;Johannes Vermeerbuurt;KD;Museumkwartier;K;Zuid;1493;2026;10;331.7;0.2222;222.2;waarde
+KD09;Duivelseiland;KD;Museumkwartier;K;Zuid;1380;2026;6;745.0;0.5399;539.9;waarde
+KD10;Harmoniehofbuurt;KD;Museumkwartier;K;Zuid;1325;2026;2;350.6;0.2646;264.6;waarde
+KE01;Frans Halsbuurt;KE;Oude Pijp;K;Zuid;2586;2026;12;151.6;0.0586;58.6;waarde
+KE02;Gerard Doubuurt;KE;Oude Pijp;K;Zuid;1994;2026;15;970.4;0.4867;486.7;waarde
+KE03;Hercules Seghersbuurt;KE;Oude Pijp;K;Zuid;2568;2026;23;389.3;0.1516;151.6;waarde
+KE04;Sarphatiparkbuurt;KE;Oude Pijp;K;Zuid;5050;2026;36;975.1;0.1931;193.1;waarde
+KE05;Hemonybuurt;KE;Oude Pijp;K;Zuid;2622;2026;6;102.9;0.0392;39.2;waarde
+KF01;Cornelis Troostbuurt;KF;Nieuwe Pijp;K;Zuid;3561;2026;19;319.8;0.0898;89.8;waarde
+KF02;Lizzy Ansinghbuurt;KF;Nieuwe Pijp;K;Zuid;2352;2026;13;194.6;0.0827;82.7;waarde
+KF03;Van der Helstpleinbuurt;KF;Nieuwe Pijp;K;Zuid;3841;2026;10;261.6;0.0681;68.1;waarde
+KF04;Willibrordusbuurt;KF;Nieuwe Pijp;K;Zuid;2645;2026;5;63.3;0.0239;23.9;waarde
+KG01;Burgemeester Tellegenbuurt-West;KG;Zuid Pijp;K;Zuid;2183;2026;2;31.3;0.0143;14.3;waarde
+KG02;Burgemeester Tellegenbuurt-Oost;KG;Zuid Pijp;K;Zuid;2707;2026;5;98.1;0.0362;36.2;waarde
+KG03;Diamantbuurt;KG;Zuid Pijp;K;Zuid;2997;2026;4;117.4;0.0392;39.2;waarde
+KH01;Bertelmanpleinbuurt;KH;Stadionbuurt;K;Zuid;1051;2026;1;10.8;0.0103;10.3;waarde
+KH02;Olympisch Stadion e.o.;KH;Stadionbuurt;K;Zuid;2319;2026;9;1128.5;0.4866;486.6;waarde
+KH03;Marathonbuurt-West;KH;Stadionbuurt;K;Zuid;2303;2026;4;497.7;0.2161;216.1;waarde
+KH04;Marathonbuurt-Oost;KH;Stadionbuurt;K;Zuid;1431;2026;3;176.6;0.1234;123.4;waarde
+KH05;Van Tuyllbuurt;KH;Stadionbuurt;K;Zuid;4117;2026;7;307.5;0.0747;74.7;waarde
+KH06;IJsbaanpad e.o.;KH;Stadionbuurt;K;Zuid;403;2026;3;651.6;1.6169;1616.9;waarde
+KJ01;Hiltonbuurt;KJ;Apollobuurt;K;Zuid;75;2026;1;96.0;;;n.v.t. (< 100 inwoners)
+KJ02;Minervabuurt-Noord;KJ;Apollobuurt;K;Zuid;1390;2026;3;74.0;0.0532;53.2;waarde
+KJ03;Minervabuurt-Midden;KJ;Apollobuurt;K;Zuid;2456;2026;3;57.3;0.0233;23.3;waarde
+KJ04;Minervabuurt-Zuid;KJ;Apollobuurt;K;Zuid;2577;2026;1;39.0;0.0151;15.1;waarde
+KJ05;Beethovenbuurt;KJ;Apollobuurt;K;Zuid;1238;2026;4;165.2;0.1334;133.4;waarde
+KJ06;Diepenbrockbuurt;KJ;Apollobuurt;K;Zuid;765;2026;1;248.7;0.3251;325.1;waarde
+KK01;Wielingenbuurt;KK;Scheldebuurt;K;Zuid;2869;2026;8;200.5;0.0699;69.9;waarde
+KK02;Scheldebuurt-West;KK;Scheldebuurt;K;Zuid;4317;2026;27;765.4;0.1773;177.3;waarde
+KK03;Scheldebuurt-Midden;KK;Scheldebuurt;K;Zuid;3081;2026;5;110.9;0.036;36.0;waarde
+KK04;Scheldebuurt-Oost;KK;Scheldebuurt;K;Zuid;2379;2026;1;40.2;0.0169;16.9;waarde
+KK05;Veluwebuurt;KK;Scheldebuurt;K;Zuid;1399;2026;0;0.0;0.0;0.0;waarde
+KK06;Kop Zuidas;KK;Scheldebuurt;K;Zuid;1027;2026;5;310.7;0.3025;302.5;waarde
+KL01;IJselbuurt-West;KL;IJselbuurt;K;Zuid;2247;2026;4;42.5;0.0189;18.9;waarde
+KL02;IJselbuurt-Oost;KL;IJselbuurt;K;Zuid;2815;2026;4;192.5;0.0684;68.4;waarde
+KM01;Kromme Mijdrechtbuurt;KM;Rijnbuurt;K;Zuid;2296;2026;8;264.6;0.1152;115.2;waarde
+KM02;Rijnbuurt-West;KM;Rijnbuurt;K;Zuid;1601;2026;0;0.0;0.0;0.0;waarde
+KM03;Rijnbuurt-Midden;KM;Rijnbuurt;K;Zuid;2136;2026;2;661.4;0.3096;309.6;waarde
+KM04;Rijnbuurt-Oost;KM;Rijnbuurt;K;Zuid;2664;2026;3;71.2;0.0267;26.7;waarde
+KM05;Zorgvlied;KM;Rijnbuurt;K;Zuid;43;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+KN01;Prinses Irenebuurt;KN;Prinses Irenebuurt e.o.;K;Zuid;1376;2026;2;76.3;0.0555;55.5;waarde
+KN02;Beatrixpark;KN;Prinses Irenebuurt e.o.;K;Zuid;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+KP01;Zuidas-Noord;KP;Zuidas;K;Zuid;537;2026;7;1933.6;3.6007;3600.7;waarde
+KP02;RAI;KP;Zuidas;K;Zuid;3;2026;2;1257.5;;;n.v.t. (< 100 inwoners)
+KP03;VU-kwartier;KP;Zuidas;K;Zuid;637;2026;7;571.3;0.8969;896.9;waarde
+KP04;Zuidas-Zuid;KP;Zuidas;K;Zuid;2539;2026;29;2823.6;1.1121;1112.1;waarde
+KP05;Vivaldi;KP;Zuidas;K;Zuid;1259;2026;3;232.2;0.1844;184.4;waarde
+KQ01;Amsterdamse Bos;KQ;Buitenveldert-West;K;Zuid;68;2026;4;1149.8;;;n.v.t. (< 100 inwoners)
+KQ02;Zuiderhof;KQ;Buitenveldert-West;K;Zuid;34;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+KQ03;Buitenveldert-West-Midden;KQ;Buitenveldert-West;K;Zuid;1011;2026;1;7.9;0.0078;7.8;waarde
+KQ04;Gelderlandpleinbuurt;KQ;Buitenveldert-West;K;Zuid;4752;2026;10;367.8;0.0774;77.4;waarde
+KQ05;Buitenveldert-Zuidwest;KQ;Buitenveldert-West;K;Zuid;4546;2026;6;380.7;0.0837;83.7;waarde
+KQ06;Buitenveldert-Zuid-Midden;KQ;Buitenveldert-West;K;Zuid;3900;2026;5;286.6;0.0735;73.5;waarde
+KR01;De Klenckebuurt;KR;Buitenveldert-Oost;K;Zuid;824;2026;0;0.0;0.0;0.0;waarde
+KR02;Buitenveldert-Oost-Midden;KR;Buitenveldert-Oost;K;Zuid;3488;2026;0;0.0;0.0;0.0;waarde
+KR03;Buitenveldert-Zuidoost;KR;Buitenveldert-Oost;K;Zuid;4121;2026;2;23.5;0.0057;5.7;waarde
+KR04;Amstelpark;KR;Buitenveldert-Oost;K;Zuid;14;2026;4;1046.3;;;n.v.t. (< 100 inwoners)
+MA01;Java-eiland;MA;Oostelijk Havengebied;M;Oost;3008;2026;2;298.4;0.0992;99.2;waarde
+MA02;KNSM-eiland;MA;Oostelijk Havengebied;M;Oost;2306;2026;4;228.3;0.099;99.0;waarde
+MA03;Oostelijke Handelskade;MA;Oostelijk Havengebied;M;Oost;1429;2026;6;557.1;0.3899;389.9;waarde
+MA04;Rietlanden;MA;Oostelijk Havengebied;M;Oost;2394;2026;7;1143.3;0.4776;477.6;waarde
+MA05;Sporenburg;MA;Oostelijk Havengebied;M;Oost;2580;2026;1;15.0;0.0058;5.8;waarde
+MA06;Borneo;MA;Oostelijk Havengebied;M;Oost;2682;2026;1;132.6;0.0494;49.4;waarde
+MA07;Entrepot-Noordwest;MA;Oostelijk Havengebied;M;Oost;1676;2026;1;102.0;0.0609;60.9;waarde
+MA08;Bedrijvengebied Veelaan;MA;Oostelijk Havengebied;M;Oost;41;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MA09;Architectenbuurt;MA;Oostelijk Havengebied;M;Oost;1670;2026;0;0.0;0.0;0.0;waarde
+MA10;Cruquiusbuurt;MA;Oostelijk Havengebied;M;Oost;2510;2026;6;739.0;0.2944;294.4;waarde
+MA11;Bedrijvengebied Zeeburgerkade;MA;Oostelijk Havengebied;M;Oost;261;2026;1;45.0;0.1724;172.4;waarde
+MB01;Weesperzijde-Noord;MB;Weesperzijde;M;Oost;2003;2026;10;472.4;0.2358;235.8;waarde
+MB02;Weesperzijde-Midden/Zuid;MB;Weesperzijde;M;Oost;3235;2026;11;967.2;0.299;299.0;waarde
+MB03;Parooldriehoek;MB;Weesperzijde;M;Oost;630;2026;2;513.1;0.8144;814.4;waarde
+MC01;Oosterparkbuurt-Noordwest;MC;Oosterparkbuurt;M;Oost;3701;2026;16;614.7;0.1661;166.1;waarde
+MC02;Oosterpark;MC;Oosterparkbuurt;M;Oost;96;2026;3;1487.4;;;n.v.t. (< 100 inwoners)
+MC03;Oosterparkbuurt-Zuidwest;MC;Oosterparkbuurt;M;Oost;3074;2026;7;474.6;0.1544;154.4;waarde
+MC04;Oosterparkbuurt-Zuidoost;MC;Oosterparkbuurt;M;Oost;3616;2026;8;398.4;0.1102;110.2;waarde
+MD01;Transvaalbuurt-West;MD;Transvaalbuurt;M;Oost;3922;2026;3;41.4;0.0106;10.6;waarde
+MD02;Transvaalbuurt-Oost;MD;Transvaalbuurt;M;Oost;5036;2026;13;319.0;0.0633;63.3;waarde
+ME01;Dapperbuurt-Noord;ME;Dapperbuurt;M;Oost;4263;2026;18;776.6;0.1822;182.2;waarde
+ME02;Dapperbuurt-Zuid;ME;Dapperbuurt;M;Oost;3602;2026;20;672.6;0.1867;186.7;waarde
+ME03;Oostpoort;ME;Dapperbuurt;M;Oost;2115;2026;7;691.0;0.3267;326.7;waarde
+MF01;Timorpleinbuurt-Noord;MF;Indische Buurt-West;M;Oost;3878;2026;20;1496.2;0.3858;385.8;waarde
+MF02;Timorpleinbuurt-Zuid;MF;Indische Buurt-West;M;Oost;4368;2026;12;385.8;0.0883;88.3;waarde
+MF03;Ambonpleinbuurt;MF;Indische Buurt-West;M;Oost;3692;2026;3;188.4;0.051;51.0;waarde
+MG01;Makassarpleinbuurt;MG;Indische Buurt-Oost;M;Oost;5586;2026;11;535.0;0.0958;95.8;waarde
+MG02;Zeeburgerdijk-Oost;MG;Indische Buurt-Oost;M;Oost;430;2026;0;0.0;0.0;0.0;waarde
+MG03;Sumatraplantsoenbuurt;MG;Indische Buurt-Oost;M;Oost;3729;2026;0;0.0;0.0;0.0;waarde
+MG04;Flevopark;MG;Indische Buurt-Oost;M;Oost;18;2026;2;631.5;;;n.v.t. (< 100 inwoners)
+MH01;Sluisbuurt;MH;Zeeburgereiland/Bovendiep;M;Oost;734;2026;1;220.0;0.2997;299.7;waarde
+MH02;Sportheldenbuurt;MH;Zeeburgereiland/Bovendiep;M;Oost;4536;2026;2;139.9;0.0308;30.8;waarde
+MH03;Oostpunt Zeeburgereiland;MH;Zeeburgereiland/Bovendiep;M;Oost;25;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MH04;Baaibuurt-West;MH;Zeeburgereiland/Bovendiep;M;Oost;116;2026;0;0.0;0.0;0.0;waarde
+MH05;Baaibuurt-Oost;MH;Zeeburgereiland/Bovendiep;M;Oost;750;2026;1;14.0;0.0187;18.7;waarde
+MH06;Bovendiep/Diemerpark;MH;Zeeburgereiland/Bovendiep;M;Oost;63;2026;2;74.5;;;n.v.t. (< 100 inwoners)
+MJ01;Steigereiland-Zuid;MJ;IJburg-West;M;Oost;2504;2026;0;0.0;0.0;0.0;waarde
+MJ02;Steigereiland-Noord;MJ;IJburg-West;M;Oost;2316;2026;1;43.6;0.0188;18.8;waarde
+MJ03;Rieteilanden-West;MJ;IJburg-West;M;Oost;2589;2026;1;224.0;0.0865;86.5;waarde
+MJ04;Joris Ivenspleinbuurt;MJ;IJburg-West;M;Oost;2942;2026;5;5281.4;1.7952;1795.2;waarde
+MJ05;Ed Pelsterparkbuurt;MJ;IJburg-West;M;Oost;5750;2026;3;103.9;0.0181;18.1;waarde
+MK01;Buiteneiland;MK;IJburg-Oost;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MK02;Pampusbuurt-West;MK;IJburg-Oost;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MK03;Pampusbuurt-Oost;MK;IJburg-Oost;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MK04;Centrumeiland;MK;IJburg-Oost;M;Oost;1837;2026;0;0.0;0.0;0.0;waarde
+MK05;Muidenbuurt-West;MK;IJburg-Oost;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MK06;Muidenbuurt-Oost;MK;IJburg-Oost;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+ML01;Havenkwartier IJburg;ML;IJburg-Zuid;M;Oost;2133;2026;11;494.6;0.2319;231.9;waarde
+ML02;Theo van Goghparkbuurt;ML;IJburg-Zuid;M;Oost;5937;2026;0;0.0;0.0;0.0;waarde
+ML03;Rieteiland-Oost;ML;IJburg-Zuid;M;Oost;304;2026;0;0.0;0.0;0.0;waarde
+MM01;Van der Kunbuurt;MM;Frankendael;M;Oost;159;2026;0;0.0;0.0;0.0;waarde
+MM02;De Eenhoorn;MM;Frankendael;M;Oost;2562;2026;4;806.8;0.3149;314.9;waarde
+MM03;Don Bosco;MM;Frankendael;M;Oost;2163;2026;3;257.4;0.119;119.0;waarde
+MM04;Julianapark;MM;Frankendael;M;Oost;1387;2026;3;200.0;0.1442;144.2;waarde
+MM05;Frankendael;MM;Frankendael;M;Oost;66;2026;1;300.9;;;n.v.t. (< 100 inwoners)
+MM06;Tuindorp Amstelstation;MM;Frankendael;M;Oost;821;2026;1;299.8;0.3652;365.2;waarde
+MM07;De Wetbuurt;MM;Frankendael;M;Oost;1757;2026;0;0.0;0.0;0.0;waarde
+MM08;Tuindorp Frankendael;MM;Frankendael;M;Oost;5027;2026;1;121.9;0.0242;24.2;waarde
+MN01;Linnaeusparkbuurt;MN;Middenmeer;M;Oost;2616;2026;6;106.5;0.0407;40.7;waarde
+MN02;Middenmeer-Noord;MN;Middenmeer;M;Oost;2740;2026;4;150.3;0.0549;54.9;waarde
+MN03;Middenmeer-Zuid;MN;Middenmeer;M;Oost;5108;2026;5;97.0;0.019;19.0;waarde
+MN04;Science Park-Noord;MN;Middenmeer;M;Oost;2655;2026;1;69.4;0.0261;26.1;waarde
+MN05;Science Park-Zuid;MN;Middenmeer;M;Oost;286;2026;4;566.1;1.9794;1979.4;waarde
+MN06;Sportpark Middenmeer-Zuid;MN;Middenmeer;M;Oost;309;2026;3;439.1;1.421;1421.0;waarde
+MN07;Sportpark Middenmeer-Noord;MN;Middenmeer;M;Oost;232;2026;3;467.7;2.0159;2015.9;waarde
+MN08;Park de Meer;MN;Middenmeer;M;Oost;1517;2026;1;204.6;0.1349;134.9;waarde
+MN09;Sportpark Voorland;MN;Middenmeer;M;Oost;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MP01;Drieburg;MP;Betondorp;M;Oost;0;2026;3;466.0;;;n.v.t. (< 100 inwoners)
+MP02;Nieuwe Oosterbegraafplaats;MP;Betondorp;M;Oost;3;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MP03;Betondorp;MP;Betondorp;M;Oost;3106;2026;1;42.8;0.0138;13.8;waarde
+MQ01;De Omval;MQ;Omval/Overamstel;M;Oost;709;2026;2;398.2;0.5616;561.6;waarde
+MQ02;Overamstel;MQ;Omval/Overamstel;M;Oost;45;2026;1;109.5;;;n.v.t. (< 100 inwoners)
+MQ03;Amstelglorie;MQ;Omval/Overamstel;M;Oost;75;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+MQ04;Amstelkwartier-West;MQ;Omval/Overamstel;M;Oost;876;2026;1;47.9;0.0547;54.7;waarde
+MQ05;Amstelkwartier-Noord;MQ;Omval/Overamstel;M;Oost;3429;2026;4;1152.3;0.336;336.0;waarde
+MQ06;Amstelkwartier-Zuid;MQ;Omval/Overamstel;M;Oost;65;2026;2;314.7;;;n.v.t. (< 100 inwoners)
+MQ07;Weespertrekvaart;MQ;Omval/Overamstel;M;Oost;2334;2026;1;42.7;0.0183;18.3;waarde
+NA01;Noorder IJplas;NA;Oostzanerwerf;N;Noord;136;2026;0;0.0;0.0;0.0;waarde
+NA02;Melkweg/Oostzanerwerf;NA;Oostzanerwerf;N;Noord;324;2026;0;0.0;0.0;0.0;waarde
+NA03;Walvisbuurt;NA;Oostzanerwerf;N;Noord;1367;2026;0;0.0;0.0;0.0;waarde
+NA04;Twiske-West;NA;Oostzanerwerf;N;Noord;2559;2026;0;0.0;0.0;0.0;waarde
+NA05;Oostzanerdijk;NA;Oostzanerwerf;N;Noord;336;2026;1;128.2;0.3815;381.5;waarde
+NA06;Circus/Kermisbuurt;NA;Oostzanerwerf;N;Noord;1317;2026;0;0.0;0.0;0.0;waarde
+NA07;Molenwijk;NA;Oostzanerwerf;N;Noord;3067;2026;0;0.0;0.0;0.0;waarde
+NB01;Cornelis Douwesterrein-West;NB;Noordelijke IJ-oevers-West;N;Noord;0;2026;1;1800.0;;;n.v.t. (< 100 inwoners)
+NB02;Cornelis Douwesterrein-Oost;NB;Noordelijke IJ-oevers-West;N;Noord;3;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NB03;NDSM terrein;NB;Noordelijke IJ-oevers-West;N;Noord;4299;2026;11;886.7;0.2063;206.3;waarde
+NB04;Buiksloterham-Zuid;NB;Noordelijke IJ-oevers-West;N;Noord;2335;2026;8;797.7;0.3416;341.6;waarde
+NB05;Buiksloterham-Noord;NB;Noordelijke IJ-oevers-West;N;Noord;1756;2026;3;222.9;0.1269;126.9;waarde
+NB06;Klaprozenbuurt;NB;Noordelijke IJ-oevers-West;N;Noord;113;2026;0;0.0;0.0;0.0;waarde
+NB07;Overhoeks;NB;Noordelijke IJ-oevers-West;N;Noord;4411;2026;7;809.0;0.1834;183.4;waarde
+NC01;Tuindorp Oostzaan-West;NC;Tuindorp Oostzaan;N;Noord;1161;2026;0;0.0;0.0;0.0;waarde
+NC02;Tuindorp Oostzaan-Oost;NC;Tuindorp Oostzaan;N;Noord;4168;2026;1;40.0;0.0096;9.6;waarde
+NC03;Terrasdorp;NC;Tuindorp Oostzaan;N;Noord;4193;2026;0;0.0;0.0;0.0;waarde
+NC04;De Bongerd;NC;Tuindorp Oostzaan;N;Noord;3225;2026;0;0.0;0.0;0.0;waarde
+ND01;Twiske-Oost;ND;Kadoelen;N;Noord;1099;2026;0;0.0;0.0;0.0;waarde
+ND02;Kadoelen;ND;Kadoelen;N;Noord;2514;2026;1;57.2;0.0228;22.8;waarde
+NE01;Banne-Noordwest;NE;Banne Buiksloot;N;Noord;2614;2026;0;0.0;0.0;0.0;waarde
+NE02;Banne-Noordoost;NE;Banne Buiksloot;N;Noord;3562;2026;0;0.0;0.0;0.0;waarde
+NE03;Banne-Zuidwest;NE;Banne Buiksloot;N;Noord;3639;2026;0;0.0;0.0;0.0;waarde
+NE04;Banne-Zuidoost;NE;Banne Buiksloot;N;Noord;4267;2026;1;125.1;0.0293;29.3;waarde
+NE05;Buiksloterbreek;NE;Banne Buiksloot;N;Noord;316;2026;0;0.0;0.0;0.0;waarde
+NE06;Marjoleinterrein;NE;Banne Buiksloot;N;Noord;337;2026;0;0.0;0.0;0.0;waarde
+NF01;Buiksloterdijk-West;NF;Nieuwendammerdijk/Buiksloterdijk;N;Noord;178;2026;0;0.0;0.0;0.0;waarde
+NF02;Buiksloterdijk-Oost;NF;Nieuwendammerdijk/Buiksloterdijk;N;Noord;138;2026;0;0.0;0.0;0.0;waarde
+NF03;Nieuwendammerdijk-West;NF;Nieuwendammerdijk/Buiksloterdijk;N;Noord;1036;2026;2;277.4;0.2678;267.8;waarde
+NF04;Nieuwendammerdijk-Oost;NF;Nieuwendammerdijk/Buiksloterdijk;N;Noord;347;2026;0;0.0;0.0;0.0;waarde
+NF05;Nieuwendammerdijk-Zuid;NF;Nieuwendammerdijk/Buiksloterdijk;N;Noord;5;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NG01;Elzenhagen-Noord;NG;Elzenhagen;N;Noord;3610;2026;0;0.0;0.0;0.0;waarde
+NG02;Elzenhagen-Zuid;NG;Elzenhagen;N;Noord;2329;2026;2;146.4;0.0629;62.9;waarde
+NG03;Nintemanterrein;NG;Elzenhagen;N;Noord;133;2026;0;0.0;0.0;0.0;waarde
+NH01;Buikslotermeer-Noord;NH;Buikslotermeer;N;Noord;2477;2026;1;106.3;0.0429;42.9;waarde
+NH02;De Kleine Wereld;NH;Buikslotermeer;N;Noord;2622;2026;1;9.3;0.0035;3.5;waarde
+NH03;Loenermark;NH;Buikslotermeer;N;Noord;2198;2026;6;211.4;0.0962;96.2;waarde
+NH04;Buikslotermeerplein;NH;Buikslotermeer;N;Noord;1360;2026;8;332.6;0.2446;244.6;waarde
+NH05;Plan van Gool;NH;Buikslotermeer;N;Noord;3111;2026;0;0.0;0.0;0.0;waarde
+NH06;Rode Kruisbuurt;NH;Buikslotermeer;N;Noord;255;2026;1;90.4;0.3545;354.5;waarde
+NJ01;Markengouw-Noord;NJ;Waterlandpleinbuurt;N;Noord;633;2026;0;0.0;0.0;0.0;waarde
+NJ02;Markengouw-Midden;NJ;Waterlandpleinbuurt;N;Noord;4146;2026;0;0.0;0.0;0.0;waarde
+NJ03;Markengouw-Zuid;NJ;Waterlandpleinbuurt;N;Noord;2361;2026;0;0.0;0.0;0.0;waarde
+NJ04;Werengouw-Noord;NJ;Waterlandpleinbuurt;N;Noord;474;2026;0;0.0;0.0;0.0;waarde
+NJ05;Werengouw-Midden;NJ;Waterlandpleinbuurt;N;Noord;5037;2026;3;214.4;0.0426;42.6;waarde
+NJ06;Werengouw-Zuid;NJ;Waterlandpleinbuurt;N;Noord;1602;2026;0;0.0;0.0;0.0;waarde
+NK01;Bloemenbuurt-Noord;NK;Volewijck;N;Noord;2503;2026;4;877.2;0.3505;350.5;waarde
+NK02;Bloemenbuurt-Zuid;NK;Volewijck;N;Noord;2522;2026;3;103.7;0.0411;41.1;waarde
+NK03;Van der Pekbuurt;NK;Volewijck;N;Noord;4254;2026;18;2131.4;0.501;501.0;waarde
+NL01;Vogelbuurt-Noord;NL;IJplein/Vogelbuurt;N;Noord;1246;2026;2;106.3;0.0853;85.3;waarde
+NL02;Vliegenbos;NL;IJplein/Vogelbuurt;N;Noord;187;2026;1;181.0;0.9679;967.9;waarde
+NL03;Vogelbuurt-Zuid;NL;IJplein/Vogelbuurt;N;Noord;4047;2026;5;62.5;0.0154;15.4;waarde
+NL04;IJplein e.o.;NL;IJplein/Vogelbuurt;N;Noord;2461;2026;2;240.7;0.0978;97.8;waarde
+NM01;Blauwe Zand;NM;Tuindorp Buiksloot;N;Noord;1900;2026;0;0.0;0.0;0.0;waarde
+NN01;Tuindorp Nieuwendam-West;NN;Tuindorp Nieuwendam;N;Noord;1053;2026;1;23.1;0.0219;21.9;waarde
+NN02;Tuindorp Nieuwendam-Oost;NN;Tuindorp Nieuwendam;N;Noord;2364;2026;0;0.0;0.0;0.0;waarde
+NP01;Hamerstraatkwartier-West;NP;Noordelijke IJ-oevers-Oost;N;Noord;417;2026;15;2333.7;5.5964;5596.4;waarde
+NP02;Hamerstraatkwartier-Oost;NP;Noordelijke IJ-oevers-Oost;N;Noord;11;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NP03;Bedrijventerrein Nieuwendammerdijk;NP;Noordelijke IJ-oevers-Oost;N;Noord;21;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NQ01;Noorderstrook-West;NQ;Waterland;N;Noord;69;2026;2;286.4;;;n.v.t. (< 100 inwoners)
+NQ02;Noorderstrook-Oost;NQ;Waterland;N;Noord;0;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NQ03;Zunderdorp;NQ;Waterland;N;Noord;479;2026;0;0.0;0.0;0.0;waarde
+NQ04;Schellingwoude-West;NQ;Waterland;N;Noord;67;2026;1;111.8;;;n.v.t. (< 100 inwoners)
+NQ05;Schellingwoude-Oost;NQ;Waterland;N;Noord;631;2026;1;199.3;0.3158;315.8;waarde
+NQ06;Schellingwoude-Noord;NQ;Waterland;N;Noord;5;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NQ07;Zwarte Gouw;NQ;Waterland;N;Noord;30;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+NQ08;Holysloot;NQ;Waterland;N;Noord;290;2026;0;0.0;0.0;0.0;waarde
+NQ09;Ransdorp;NQ;Waterland;N;Noord;327;2026;0;0.0;0.0;0.0;waarde
+NQ10;Durgerdam;NQ;Waterland;N;Noord;459;2026;1;60.3;0.1314;131.4;waarde
+SA01;Landelijk gebied Driemond;SA;Driemond;S;Weesp;145;2026;0;0.0;0.0;0.0;waarde
+SA02;Dorp Driemond;SA;Driemond;S;Weesp;1533;2026;1;16.9;0.011;11.0;waarde
+SB01;Weespersluis-Noord;SB;Bloemendalerpolder;S;Weesp;5;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+SB02;Waterrijk;SB;Bloemendalerpolder;S;Weesp;1499;2026;0;0.0;0.0;0.0;waarde
+SB03;Lanenrijk;SB;Bloemendalerpolder;S;Weesp;2997;2026;0;0.0;0.0;0.0;waarde
+SB04;Vechtrijk;SB;Bloemendalerpolder;S;Weesp;1851;2026;1;64.8;0.035;35.0;waarde
+SB05;Leeuwenveld;SB;Bloemendalerpolder;S;Weesp;1519;2026;0;0.0;0.0;0.0;waarde
+SB06;Bedrijventerrein Nijverheidslaan;SB;Bloemendalerpolder;S;Weesp;37;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+SC01;Bedrijventerrein-Noord Weesp;SC;Weesp-Noordwest;S;Weesp;141;2026;1;60.4;0.4284;428.4;waarde
+SC02;Hogewey-Noord;SC;Weesp-Noordwest;S;Weesp;1145;2026;1;242.1;0.2114;211.4;waarde
+SC03;Hogewey-Midden;SC;Weesp-Noordwest;S;Weesp;1915;2026;1;39.0;0.0204;20.4;waarde
+SC04;Hogewey-Zuid;SC;Weesp-Noordwest;S;Weesp;1953;2026;0;0.0;0.0;0.0;waarde
+SC05;Weesp Dichtersbuurt;SC;Weesp-Noordwest;S;Weesp;1878;2026;0;0.0;0.0;0.0;waarde
+SC06;Weesp Schildersbuurt;SC;Weesp-Noordwest;S;Weesp;1025;2026;0;0.0;0.0;0.0;waarde
+SD01;Herensingelkwartier;SD;Weesp Binnenstad/Zuid;S;Weesp;1048;2026;2;240.3;0.2293;229.3;waarde
+SD02;Bedrijventerrein Van Houten;SD;Weesp Binnenstad/Zuid;S;Weesp;660;2026;0;0.0;0.0;0.0;waarde
+SD03;Weesp Centrum;SD;Weesp Binnenstad/Zuid;S;Weesp;2255;2026;12;380.9;0.1689;168.9;waarde
+SD04;Weesp-Zuid I;SD;Weesp Binnenstad/Zuid;S;Weesp;557;2026;0;0.0;0.0;0.0;waarde
+SD05;Weesp-Zuid II;SD;Weesp Binnenstad/Zuid;S;Weesp;632;2026;0;0.0;0.0;0.0;waarde
+SD06;De Klomp;SD;Weesp Binnenstad/Zuid;S;Weesp;659;2026;0;0.0;0.0;0.0;waarde
+SE01;Aetsveldsepolder;SE;Aetsveld/Oostelijke Vechtoever;S;Weesp;444;2026;1;1108.0;2.4955;2495.5;waarde
+SE02;Aetsveld-Zuid;SE;Aetsveld/Oostelijke Vechtoever;S;Weesp;1714;2026;0;0.0;0.0;0.0;waarde
+SE03;Aetsveld-Noord;SE;Aetsveld/Oostelijke Vechtoever;S;Weesp;1606;2026;0;0.0;0.0;0.0;waarde
+SE04;Oostelijke Vechtoever;SE;Aetsveld/Oostelijke Vechtoever;S;Weesp;541;2026;1;567.8;1.0495;1049.5;waarde
+TA01;Hoofdcentrum-Zuidoost;TA;Amstel III/Bullewijk;T;Zuidoost;19;2026;12;2194.9;;;n.v.t. (< 100 inwoners)
+TA02;Amstel III deel C/D-Noord;TA;Amstel III/Bullewijk;T;Zuidoost;28;2026;2;656.4;;;n.v.t. (< 100 inwoners)
+TA03;Amstel III deel A/B-Noord;TA;Amstel III/Bullewijk;T;Zuidoost;2115;2026;6;696.6;0.3294;329.4;waarde
+TA04;Amstel III deel C/D-Zuid;TA;Amstel III/Bullewijk;T;Zuidoost;2;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+TA05;Amstel III deel A/B-Zuid;TA;Amstel III/Bullewijk;T;Zuidoost;2852;2026;5;495.0;0.1736;173.6;waarde
+TA06;AMC;TA;Amstel III/Bullewijk;T;Zuidoost;31;2026;0;0.0;;;n.v.t. (< 100 inwoners)
+TA07;Hoge Dijk;TA;Amstel III/Bullewijk;T;Zuidoost;400;2026;4;507.3;1.2683;1268.3;waarde
+TB01;Venserpolder-West;TB;Venserpolder;T;Zuidoost;5010;2026;0;0.0;0.0;0.0;waarde
+TB02;Venserpolder-Oost;TB;Venserpolder;T;Zuidoost;3376;2026;0;0.0;0.0;0.0;waarde
+TC01;D-buurt;TC;Amsterdamse Poort e.o.;T;Zuidoost;2404;2026;0;0.0;0.0;0.0;waarde
+TC02;F-buurt;TC;Amsterdamse Poort e.o.;T;Zuidoost;4385;2026;1;6.0;0.0014;1.4;waarde
+TC03;Amsterdamse Poort;TC;Amsterdamse Poort e.o.;T;Zuidoost;2681;2026;14;1694.8;0.6322;632.2;waarde
+TC04;Vogeltjeswei;TC;Amsterdamse Poort e.o.;T;Zuidoost;643;2026;0;0.0;0.0;0.0;waarde
+TC05;Nelson Mandelapark;TC;Amsterdamse Poort e.o.;T;Zuidoost;0;2026;1;188.0;;;n.v.t. (< 100 inwoners)
+TD01;Hoptille;TD;H-buurt;T;Zuidoost;1965;2026;0;0.0;0.0;0.0;waarde
+TD02;Rechte H-buurt;TD;H-buurt;T;Zuidoost;3066;2026;0;0.0;0.0;0.0;waarde
+TD03;Hakfort/Huigenbos;TD;H-buurt;T;Zuidoost;2892;2026;1;77.9;0.0269;26.9;waarde
+TD04;Huntum;TD;H-buurt;T;Zuidoost;288;2026;0;0.0;0.0;0.0;waarde
+TE01;E-buurt;TE;Ganzenhoef e.o.;T;Zuidoost;2441;2026;0;0.0;0.0;0.0;waarde
+TE02;G-buurt-West;TE;Ganzenhoef e.o.;T;Zuidoost;3731;2026;3;91.0;0.0244;24.4;waarde
+TE03;G-buurt-Noord;TE;Ganzenhoef e.o.;T;Zuidoost;1630;2026;2;42.0;0.0258;25.8;waarde
+TF01;G-buurt-Oost;TF;Geerdinkhof/Kantershof;T;Zuidoost;3166;2026;0;0.0;0.0;0.0;waarde
+TF02;Grunder/Koningshoef;TF;Geerdinkhof/Kantershof;T;Zuidoost;1664;2026;0;0.0;0.0;0.0;waarde
+TF03;Kantershof;TF;Geerdinkhof/Kantershof;T;Zuidoost;2275;2026;0;0.0;0.0;0.0;waarde
+TG01;Bijlmermuseum-Noord;TG;Bijlmermuseum;T;Zuidoost;2296;2026;1;165.0;0.0719;71.9;waarde
+TG02;Bijlmermuseum-Zuid;TG;Bijlmermuseum;T;Zuidoost;3155;2026;0;0.0;0.0;0.0;waarde
+TG03;De Kameleon e.o.;TG;Bijlmermuseum;T;Zuidoost;2373;2026;2;79.6;0.0335;33.5;waarde
+TH01;Gooise Kant;TH;K-buurt;T;Zuidoost;923;2026;0;0.0;0.0;0.0;waarde
+TH02;Kortvoort;TH;K-buurt;T;Zuidoost;2893;2026;0;0.0;0.0;0.0;waarde
+TH03;Kelbergen;TH;K-buurt;T;Zuidoost;1033;2026;0;0.0;0.0;0.0;waarde
+TH04;K-buurt-Zuidwest;TH;K-buurt;T;Zuidoost;1376;2026;0;0.0;0.0;0.0;waarde
+TH05;K-buurt-Zuidoost;TH;K-buurt;T;Zuidoost;1438;2026;0;0.0;0.0;0.0;waarde
+TJ01;Holendrecht-West;TJ;Holendrecht;T;Zuidoost;2817;2026;1;79.2;0.0281;28.1;waarde
+TJ02;Holendrecht-Oost;TJ;Holendrecht;T;Zuidoost;2572;2026;0;0.0;0.0;0.0;waarde
+TJ03;Holendrecht-Zuid;TJ;Holendrecht;T;Zuidoost;4248;2026;0;0.0;0.0;0.0;waarde
+TK01;L-buurt;TK;Nellestein;T;Zuidoost;3148;2026;0;0.0;0.0;0.0;waarde
+TK02;Gaasperpark;TK;Nellestein;T;Zuidoost;328;2026;2;255.1;0.7777;777.7;waarde
+TK03;Gaasperplas;TK;Nellestein;T;Zuidoost;8;2026;1;135.0;;;n.v.t. (< 100 inwoners)
+TL01;Reigersbos 1;TL;Reigersbos;T;Zuidoost;1997;2026;0;0.0;0.0;0.0;waarde
+TL02;Reigersbos 2;TL;Reigersbos;T;Zuidoost;1611;2026;3;67.8;0.0421;42.1;waarde
+TL03;Reigersbos 3;TL;Reigersbos;T;Zuidoost;2463;2026;0;0.0;0.0;0.0;waarde
+TL04;Reigersbos 4;TL;Reigersbos;T;Zuidoost;2565;2026;0;0.0;0.0;0.0;waarde
+TM01;Gein 1;TM;Gein;T;Zuidoost;2915;2026;0;0.0;0.0;0.0;waarde
+TM02;Gein 2;TM;Gein;T;Zuidoost;1620;2026;1;46.6;0.0288;28.8;waarde
+TM03;Gein 3;TM;Gein;T;Zuidoost;3181;2026;0;0.0;0.0;0.0;waarde
+TM04;Gein 4;TM;Gein;T;Zuidoost;3361;2026;0;0.0;0.0;0.0;waarde

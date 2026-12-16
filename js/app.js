@@ -1,0 +1,172 @@
+(() => {
+  // Klassen (m² per inwoner) en kleuren (ColorBrewer YlOrBr, kleurenblind-veilig)
+  const NUL_KLEUR = '#f7f7f2';
+  const KLASSEN = [
+    { min: 0, max: 0.03, kleur: '#ffffd4', label: '0 – 0,03' },
+    { min: 0.03, max: 0.07, kleur: '#fed98e', label: '0,03 – 0,07' },
+    { min: 0.07, max: 0.14, kleur: '#fe9929', label: '0,07 – 0,14' },
+    { min: 0.14, max: 0.34, kleur: '#d95f0e', label: '0,14 – 0,34' },
+    { min: 0.34, max: Infinity, kleur: '#993404', label: '≥ 0,34' },
+  ];
+
+  const nf = (v, d = 0) => v == null ? '–' : Number(v).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // Legenda
+  const legend = document.getElementById('legend-items');
+  legend.innerHTML = `<div class="li"><span class="sw" style="background:${NUL_KLEUR}"></span>0 (geen terras)</div>` +
+    KLASSEN.map(k => `<div class="li"><span class="sw" style="background:${k.kleur}"></span>${k.label}</div>`).join('');
+
+  const fillColor = ['case',
+    ['!=', ['get', 'status'], 'waarde'], '#d9d9d9',
+    ['<=', ['get', 'terras_m2'], 0], NUL_KLEUR,
+    ['step', ['get', 'm2_per_inwoner'],
+      KLASSEN[0].kleur, 0.03, KLASSEN[1].kleur, 0.07, KLASSEN[2].kleur, 0.14, KLASSEN[3].kleur, 0.34, KLASSEN[4].kleur]
+  ];
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://tiles.openfreemap.org/styles/positron',
+    center: [4.9, 52.36], zoom: 11, maxZoom: 19,
+  });
+  map.addControl(new maplibregl.NavigationControl(), 'top-left');
+
+  // Arceerpatroon voor n.v.t.
+  function hatchImage() {
+    const s = 8, c = document.createElement('canvas'); c.width = c.height = s;
+    const g = c.getContext('2d');
+    g.fillStyle = '#eeeeee'; g.fillRect(0, 0, s, s);
+    g.strokeStyle = '#aaaaaa'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(0, s); g.lineTo(s, 0); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(s - 2, s + 2); g.lineTo(s + 2, s - 2); g.stroke();
+    return g.getImageData(0, 0, s, s);
+  }
+
+  let buurten = null, bbox = {};
+
+  function featureBBox(f) {
+    let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+    const walk = c => typeof c[0] === 'number' ? (x0 = Math.min(x0, c[0]), y0 = Math.min(y0, c[1]), x1 = Math.max(x1, c[0]), y1 = Math.max(y1, c[1])) : c.forEach(walk);
+    walk(f.geometry.coordinates);
+    return [[x0, y0], [x1, y1]];
+  }
+  const mergeBBox = bs => bs.reduce((a, b) => [[Math.min(a[0][0], b[0][0]), Math.min(a[0][1], b[0][1])], [Math.max(a[1][0], b[1][0]), Math.max(a[1][1], b[1][1])]]);
+
+  function popupHTML(p) {
+    const waarde = p.status === 'waarde';
+    return `<div class="popup"><h4>${p.buurtnaam}</h4>
+      <div class="loc">${p.wijknaam ?? ''} · ${p.stadsdeelnaam ?? ''}</div>
+      <table>
+        <tr><td>Inwoners (1-1-2026)</td><td>${nf(p.inwoners)}</td></tr>
+        <tr><td>Aantal terrassen</td><td>${nf(p.aantal_terrassen)}</td></tr>
+        <tr><td>Terras</td><td>${nf(p.terras_m2)} m²</td></tr>
+        <tr class="hl"><td>m² per inwoner</td><td>${waarde ? nf(p.m2_per_inwoner, 3) : 'n.v.t.'}</td></tr>
+      </table>${waarde ? '' : '<div class="loc" style="margin-top:6px">Minder dan 100 inwoners</div>'}</div>`;
+  }
+
+  function updatePanel(sd) {
+    const fs = buurten.features.filter(f => !sd || f.properties.stadsdeelcode === sd);
+    const m2 = fs.reduce((a, f) => a + (f.properties.terras_m2 || 0), 0);
+    const n = fs.reduce((a, f) => a + (f.properties.aantal_terrassen || 0), 0);
+    const inw = fs.reduce((a, f) => a + (f.properties.inwoners || 0), 0);
+    document.getElementById('stat-m2inw').textContent = nf(inw ? m2 / inw : null, 3);
+    document.getElementById('stat-m2').textContent = nf(m2);
+    document.getElementById('stat-n').textContent = nf(n);
+    document.getElementById('stat-inw').textContent = nf(inw);
+    const naam = sd ? fs[0]?.properties.stadsdeelnaam : null;
+    document.getElementById('stat-scope').textContent = sd ? `(stadsdeel ${naam})` : '(heel Amsterdam)';
+
+    const top = fs.filter(f => f.properties.status === 'waarde')
+      .sort((a, b) => b.properties.m2_per_inwoner - a.properties.m2_per_inwoner).slice(0, 10);
+    const ol = document.getElementById('top10');
+    ol.innerHTML = '';
+    top.forEach(f => {
+      const p = f.properties, li = document.createElement('li');
+      li.innerHTML = `<span class="naam">${p.buurtnaam}</span><span class="val">${nf(p.m2_per_inwoner, 2)}</span><span class="sd">${p.stadsdeelnaam} · ${nf(p.terras_m2)} m² · ${nf(p.inwoners)} inw.</span>`;
+      li.onclick = () => {
+        map.fitBounds(bbox[p.buurtcode], { padding: 60, maxZoom: 16 });
+        const b = bbox[p.buurtcode];
+        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]).setHTML(popupHTML(p)).addTo(map);
+      };
+      ol.appendChild(li);
+    });
+  }
+
+  map.on('load', async () => {
+    map.addImage('hatch', hatchImage());
+    buurten = await fetch('data/processed/buurten_terras_wgs84.geojson').then(r => r.json());
+    buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
+
+    const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+    map.addSource('buurten', { type: 'geojson', data: buurten });
+    map.addLayer({ id: 'buurten-fill', type: 'fill', source: 'buurten',
+      paint: { 'fill-color': fillColor, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.8, 15.5, 0.35] } }, firstSymbol);
+    map.addLayer({ id: 'buurten-nvt', type: 'fill', source: 'buurten', filter: ['!=', ['get', 'status'], 'waarde'],
+      paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0.8 } }, firstSymbol);
+    map.addLayer({ id: 'buurten-line', type: 'line', source: 'buurten',
+      paint: { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#222', '#ffffff'],
+        'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, 0.6] } }, firstSymbol);
+
+    map.addSource('terrassen', { type: 'geojson', data: 'data/processed/terrassen_wgs84.geojson' });
+    map.addLayer({ id: 'terrassen-fill', type: 'fill', source: 'terrassen', minzoom: 15,
+      layout: { visibility: 'none' }, paint: { 'fill-color': '#2c7fb8', 'fill-opacity': 0.7 } });
+    map.addLayer({ id: 'terrassen-line', type: 'line', source: 'terrassen', minzoom: 15,
+      layout: { visibility: 'none' }, paint: { 'line-color': '#08306b', 'line-width': 0.8 } });
+
+    // Hover + popup
+    let hoverId = null;
+    const hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '280px' });
+    map.on('mousemove', 'buurten-fill', e => {
+      const f = e.features[0];
+      if (hoverId !== null) map.setFeatureState({ source: 'buurten', id: hoverId }, { hover: false });
+      hoverId = f.id; map.setFeatureState({ source: 'buurten', id: hoverId }, { hover: true });
+      map.getCanvas().style.cursor = 'pointer';
+      hoverPopup.setLngLat(e.lngLat).setHTML(popupHTML(f.properties)).addTo(map);
+    });
+    map.on('mouseleave', 'buurten-fill', () => {
+      if (hoverId !== null) map.setFeatureState({ source: 'buurten', id: hoverId }, { hover: false });
+      hoverId = null; map.getCanvas().style.cursor = ''; hoverPopup.remove();
+    });
+    map.on('click', e => {
+      const t = map.getLayoutProperty('terrassen-fill', 'visibility') === 'visible'
+        ? map.queryRenderedFeatures(e.point, { layers: ['terrassen-fill'] }) : [];
+      if (t.length) {
+        const p = t[0].properties;
+        hoverPopup.remove();
+        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(
+          `<div class="popup"><h4>${p.naam}</h4><div class="loc">${p.adres}</div><table>
+           <tr><td>Categorie</td><td>${p.categorie ?? '–'}</td></tr>
+           <tr class="hl"><td>Terras</td><td>${nf(p.area_m2, 1)} m²</td></tr>
+           <tr><td>Buurt</td><td>${p.buurtnaam ?? '–'}</td></tr>
+           <tr><td>Vergunning tot</td><td>${p.einddatum ?? '–'}</td></tr></table></div>`).addTo(map);
+        return;
+      }
+      const b = map.queryRenderedFeatures(e.point, { layers: ['buurten-fill'] });
+      if (b.length) { hoverPopup.remove(); new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(popupHTML(b[0].properties)).addTo(map); }
+    });
+
+    // Terrassen aan/uit
+    document.getElementById('toggle-terras').addEventListener('change', e => {
+      const v = e.target.checked ? 'visible' : 'none';
+      ['terrassen-fill', 'terrassen-line'].forEach(l => map.setLayoutProperty(l, 'visibility', v));
+      if (e.target.checked && map.getZoom() < 15) map.easeTo({ zoom: 15 });
+    });
+
+    // Stadsdeelfilter
+    const sel = document.getElementById('stadsdeel');
+    const sds = [...new Map(buurten.features.map(f => [f.properties.stadsdeelcode, f.properties.stadsdeelnaam])).entries()]
+      .filter(([c]) => c).sort((a, b) => a[1].localeCompare(b[1], 'nl'));
+    sds.forEach(([c, n]) => sel.add(new Option(n, c)));
+    sel.addEventListener('change', () => {
+      const sd = sel.value;
+      const f = sd ? ['==', ['get', 'stadsdeelcode'], sd] : null;
+      map.setFilter('buurten-fill', f);
+      map.setFilter('buurten-line', f);
+      map.setFilter('buurten-nvt', f ? ['all', ['!=', ['get', 'status'], 'waarde'], f] : ['!=', ['get', 'status'], 'waarde']);
+      const bs = buurten.features.filter(x => !sd || x.properties.stadsdeelcode === sd).map(x => bbox[x.properties.buurtcode]);
+      map.fitBounds(mergeBBox(bs), { padding: 40 });
+      updatePanel(sd);
+    });
+
+    updatePanel('');
+    map.fitBounds(mergeBBox(Object.values(bbox)), { padding: 20, duration: 0 });
+  });
+})();
