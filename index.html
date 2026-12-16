@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terras per inwoner – Amsterdam</title>
+  <title>Biertjesterras per inwoner – Amsterdam</title>
   <script>
     // Versiecontrole: GitHub Pages laat browsers index.html tot 10 min bewaren.
     // Is er een nieuwere versie (version.json), laad dan de pagina opnieuw met ?v=<versie>.
     (function () {
-      var V = '6';
+      var V = '7';
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         if (d.v === V) return;
         var u = new URL(location.href);
@@ -19,14 +19,19 @@
     })();
   </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <aside id="panel">
     <header>
-      <h1>Terras per inwoner</h1>
-      <p class="sub">m² vergund terras per inwoner, per buurt in Amsterdam</p>
+      <h1 id="titel">Biertjesterras per inwoner</h1>
+      <p class="sub" id="subtitel">m² terras waar je een biertje kunt drinken, per inwoner, per buurt in Amsterdam</p>
     </header>
+
+    <section class="bier">
+      <label class="check"><input type="checkbox" id="toggle-bier" checked> <strong>Alleen terrassen waar je een biertje kunt drinken</strong></label>
+      <p class="hint">Zonder vinkje tellen ook alcoholvrije zaken mee (Horeca 1: lunchrooms, snackbars, koffiezaken, coffeeshops).</p>
+    </section>
 
     <section>
       <label for="stadsdeel">Stadsdeel</label>
@@ -69,6 +74,7 @@
       <p>Bron: <a href="https://api.data.amsterdam.nl/v1/" target="_blank" rel="noopener">api.data.amsterdam.nl</a>
         – horeca exploitatievergunningen (terrasgeometrie), gebieden (buurten, wijken, stadsdelen) en BBGA inwoners 1-1-2026.</p>
       <p>Peildatum vergunningen: 16-12-2026. Verlopen vergunningen en niet-publieke terrassen (<a href="https://github.com/vondlw/terras-amsterdam/blob/main/data/uitsluitingen.csv" target="_blank" rel="noopener">uitsluitingen</a>) tellen niet mee. Oppervlakte berekend uit de vergunde terrasvlakken.</p>
+      <p>Biertje: bij Horeca 1 (alcoholvrije en fastservice-horeca) mag geen alcohol worden geschonken. De vergunningsdata heeft geen apart alcoholveld; als alcoholvrij tellen de categorieën Alcoholvrij, Fastfood en Coffeeshop, en bij categorie Onbekend de specificaties lunchroom, snackbar, (fastfood)restaurant-afhaal, grillroom, ijssalon, tearoom, broodjeszaak, koffiehuis, cafetaria en coffeeshop. Alle andere terrassen (ook kantines en clubgebouwen) tellen als biertjesterras.</p>
       <p>Geïnspireerd door <a href="https://nicovangog.github.io/terrasenm2adam/" target="_blank" rel="noopener">Terrassen en m² in Amsterdam</a>.</p>
       <p>Kaart: © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers.</p>
     </footer>
@@ -83,6 +89,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

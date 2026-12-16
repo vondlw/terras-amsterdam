@@ -147,13 +147,16 @@
   let kaartKlaar = false;
   let terrassen = null;
   const actief = new Set();          // aangevinkte vergunningtypes
+  let alleenBier = true;             // alleen terrassen waar alcohol geschonken mag worden
   const dataKlaar = Promise.all([
-    fetch('data/processed/buurten_terras_wgs84.geojson?v=6').then(r => r.json()),
-    fetch('data/processed/terrassen_wgs84.geojson?v=6').then(r => r.json()),
+    fetch('data/processed/buurten_terras_wgs84.geojson?v=7').then(r => r.json()),
+    fetch('data/processed/terrassen_wgs84.geojson?v=7').then(r => r.json()),
   ]).then(([b, t]) => {
     buurten = b; terrassen = t;
     buurten.features.forEach((f, i) => { f.id = i; bbox[f.properties.buurtcode] = featureBBox(f); });
     initTypes();
+    initBier();
+    herbereken();
     initPanel();
   });
 
@@ -164,7 +167,7 @@
     const agg = {};
     terrassen.features.forEach(f => {
       const p = f.properties;
-      if (!p.buurtcode || !actief.has(typeVan(p))) return;
+      if (!p.buurtcode || !actief.has(typeVan(p)) || (alleenBier && !p.biertje)) return;
       const a = agg[p.buurtcode] || (agg[p.buurtcode] = [0, 0]);
       a[0] += p.area_m2; a[1] += 1;
     });
@@ -179,11 +182,26 @@
     document.getElementById('type-count').textContent = actief.size === alle ? `(alle ${alle})` : `(${actief.size} van ${alle})`;
     if (kaartKlaar) {
       map.getSource('buurten').setData(buurten);
-      const tf = ['in', ['get', 'categorie'], ['literal', [...actief]]];
+      const tf = ['all', ['in', ['get', 'categorie'], ['literal', [...actief]]]]
+        .concat(alleenBier ? [['==', ['get', 'biertje'], true]] : []);
       map.setFilter('terrassen-fill', tf);
       map.setFilter('terrassen-line', tf);
     }
     updatePanel(document.getElementById('stadsdeel').value, false);
+  }
+
+  function initBier() {
+    const cb = document.getElementById('toggle-bier');
+    const zet = () => {
+      alleenBier = cb.checked;
+      document.getElementById('titel').textContent = alleenBier ? 'Biertjesterras per inwoner' : 'Terras per inwoner';
+      document.getElementById('subtitel').textContent = alleenBier
+        ? 'm² terras waar je een biertje kunt drinken, per inwoner, per buurt in Amsterdam'
+        : 'm² vergund terras per inwoner, per buurt in Amsterdam (alle terrassen)';
+      document.title = (alleenBier ? 'Biertjesterras' : 'Terras') + ' per inwoner – Amsterdam';
+    };
+    cb.addEventListener('change', () => { zet(); herbereken(); });
+    zet();
   }
 
   function initTypes() {
@@ -279,7 +297,8 @@
         hoverPopup.remove();
         new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(
           `<div class="popup"><h4>${p.naam}</h4><div class="loc">${p.adres}</div><table>
-           <tr><td>Categorie</td><td>${p.categorie ?? '–'}</td></tr>
+           <tr><td>Categorie</td><td>${p.categorie ?? '–'}${p.specificatie && p.specificatie !== p.categorie ? ' / ' + p.specificatie : ''}</td></tr>
+           <tr><td>Biertje</td><td>${p.biertje ? 'ja' : 'nee (alcoholvrij)'}</td></tr>
            <tr class="hl"><td>Terras</td><td>${nf(p.area_m2, 1)} m²</td></tr>
            <tr><td>Buurt</td><td>${p.buurtnaam ?? '–'}</td></tr>
            <tr><td>Vergunning tot</td><td>${p.einddatum ?? '–'}</td></tr></table></div>`).addTo(map);
@@ -297,7 +316,7 @@
     });
 
     kaartKlaar = true;
-    if (actief.size < document.querySelectorAll("#type-list input").length) herbereken();
+    herbereken();
     const sd = document.getElementById('stadsdeel').value;
     if (sd) document.getElementById('stadsdeel').dispatchEvent(new Event('change'));
   });

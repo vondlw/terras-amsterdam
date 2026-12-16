@@ -15,6 +15,8 @@ Keuzes:
   zo niet gevonden, dan het locatie-punt.
 - Inwoners: BBGA BEVTOTAAL, jaar 2026 (gebieden.code = bbga.gebiedcode15).
 - m2_per_inwoner = null (n.v.t.) bij < 100 inwoners; terras_m2 blijft.
+- Per terras 'biertje' (alcohol toegestaan), zie alcohol_toegestaan(); de viewer
+  filtert daarop (standaard aan). De buurtbestanden bevatten ALLE terrassen.
 """
 import json
 import sys
@@ -34,6 +36,23 @@ MIN_INW = 100
 RD, WGS = "EPSG:28992", "EPSG:4326"
 
 
+# Mag er alcohol geschonken worden? (Horeca 1 = alcoholvrije / fastservice-horeca: nee)
+# De vergunningsdata heeft geen apart alcoholveld; we leiden het af uit zaakCategorie,
+# en bij categorie 'Onbekend' uit zaakSpecificatie.
+GEEN_ALCOHOL_CATEGORIE = {"Alcoholvrij", "Fastfood", "Coffeeshop"}
+GEEN_ALCOHOL_SPECIFICATIE = {"Lunchroom", "Snackbar", "Fastfood", "Fastfood restaurant", "Grillroom",
+                             "IJssalon", "Tearoom", "Coffeeshop", "Broodjeszaak", "Koffiehuis",
+                             "Afhaalrestaurant", "Cafetaria"}
+
+
+def alcohol_toegestaan(categorie, specificatie):
+    if categorie in GEEN_ALCOHOL_CATEGORIE:
+        return False
+    if categorie == "Onbekend" and specificatie in GEEN_ALCOHOL_SPECIFICATIE:
+        return False
+    return True
+
+
 def load(name):
     return json.loads((RAW / name).read_text(encoding="utf-8"))
 
@@ -47,7 +66,9 @@ for f in load("horeca_exploitatievergunning_rd.geojson")["features"]:
         continue
     rows.append({
         "id": p["id"], "zaaknummer": p["zaaknummer"], "naam": p["zaaknaam"], "adres": p["adres"],
-        "categorie": p["zaakCategorie"], "status": p["statusVergunning"],
+        "categorie": p["zaakCategorie"], "specificatie": p["zaakSpecificatie"],
+        "biertje": alcohol_toegestaan(p["zaakCategorie"], p["zaakSpecificatie"]),
+        "status": p["statusVergunning"],
         "begindatum": p["begindatum"], "einddatum": p["einddatum"],
         "geometry": make_valid(shape(tg)),
         "locatie": shape(f["geometry"]) if f["geometry"] else None,
@@ -141,6 +162,8 @@ sam = {
     "terrassen_met_geometrie": n_met_geom, "verlopen_uitgesloten": int(verlopen.sum()),
     "nul_oppervlak_uitgesloten": n_nul,
     "handmatig_uitgesloten": n_uitgesloten, "terrassen_gebruikt": len(t),
+    "terrassen_zonder_alcohol": int((~t["biertje"]).sum()),
+    "m2_zonder_alcohol": round(float(t.loc[~t["biertje"], "area_m2"].sum()), 1),
     "via_locatie_gekoppeld": n_fallback, "niet_gekoppeld": n_unmatched,
     "totaal_m2": round(float(t["area_m2"].sum()), 1),
     "totaal_m2_gekoppeld": round(float(b["terras_m2"].sum()), 1),

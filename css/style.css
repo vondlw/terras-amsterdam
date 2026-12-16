@@ -69,3 +69,7 @@ a { color: #8c3a0a; }
 .type-actions button { font-size: 11px; padding: 2px 8px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
 .type-item { display: flex; align-items: baseline; gap: 5px; margin: 2px 0; font-weight: 400; }
 .type-item small { margin-left: auto; color: #888; font-size: 11px; white-space: nowrap; }
+/* biertje-schakelaar */
+.bier { margin-top: 12px; background: #fff7e0; border: 1px solid #f0d98a; border-radius: 8px; padding: 8px 10px; }
+.bier label { margin: 0; font-size: 13px; }
+.bier .hint { font-size: 11px; color: #666; margin: 4px 0 0 22px; }
